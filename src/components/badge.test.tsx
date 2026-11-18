@@ -27,6 +27,14 @@ describe('Badge', () => {
     }
   );
 
+  test('the destructive variant uses the destructive-foreground token, not a fixed white', () => {
+    render(<Badge variant="destructive">Critical</Badge>);
+    const classes = screen.getByText('Critical').className.split(' ');
+    expect(classes).toContain('text-destructive-foreground');
+    expect(classes).not.toContain('text-white');
+    expect(classes).not.toContain('dark:bg-destructive/60');
+  });
+
   test('asChild renders the child, so a badge can be a link', () => {
     render(
       <Badge asChild>
