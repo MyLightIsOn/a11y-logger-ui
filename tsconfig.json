@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", ".storybook", "vitest.config.ts"]
+  "include": ["src", "deploy", "proxy.ts", ".storybook", "vitest.config.ts"]
 }
