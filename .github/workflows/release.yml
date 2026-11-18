@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+# One release run at a time; never cancel one part-way through a publish.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write # push the version commit and tags, create GitHub releases
+  pull-requests: write # open and update the "Version Packages" PR
+  packages: write # publish to GitHub Packages
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@mylightison'
+      - run: npm ci
+      # While changesets are waiting on main, this opens or updates the "Version Packages" PR.
+      # Once that PR is merged, there are none left and it publishes the new version instead.
+      - uses: changesets/action@v2
+        with:
+          version-script: npm run version
+          publish-script: npm run release
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

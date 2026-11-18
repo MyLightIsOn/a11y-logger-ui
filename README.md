@@ -32,10 +32,39 @@ Rules for code that ships in the package:
 - Use the package's own `cn` from `src/lib/cn.ts`, never an app's `@/lib/utils`.
 - Export every public component from `src/index.ts`.
 
+## Releasing a change
+
+Versions follow [semantic versioning](https://semver.org) and are managed with
+[Changesets](https://github.com/changesets/changesets).
+
+1. In any PR that changes what the package ships, run `npm run changeset`. Choose patch (a fix),
+   minor (a new component or prop) or major (a breaking change) and write one line describing the
+   change for the changelog. Commit the file it creates in `.changeset/`. CI fails without one.
+2. When the PR merges to `main`, the Release workflow opens or updates a PR titled
+   "Version Packages". It collects the waiting changesets into the version bump and `CHANGELOG.md`.
+3. Merging "Version Packages" publishes the new version to GitHub Packages and tags the release.
+
+A PR that changes nothing in the published package (docs, stories, CI) can record that with
+`npx changeset --empty`.
+
 ## Using the package in an app
 
 The package is published privately to GitHub Packages as `@mylightison/a11y-logger-ui`. The app
 needs React 19, Tailwind CSS 4, `radix-ui` and `lucide-react` installed.
+
+Tell npm where the scope lives with an `.npmrc` in the app's repo:
+
+```ini
+@mylightison:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+`NODE_AUTH_TOKEN` is a GitHub personal access token (classic) with the `read:packages` scope. Set
+it in your shell, in the app's CI secrets and in its Vercel project's environment variables. Then:
+
+```sh
+npm install @mylightison/a11y-logger-ui
+```
 
 In the app's main stylesheet, import the theme after Tailwind:
 
