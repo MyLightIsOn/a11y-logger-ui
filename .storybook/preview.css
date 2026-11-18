@@ -1,0 +1,8 @@
+/* What a consuming app's stylesheet looks like: Tailwind, then the package's theme, then fonts. */
+@import 'tailwindcss';
+@import '../src/theme.css';
+@import '@fontsource-variable/geist';
+
+@theme inline {
+  --font-sans: 'Geist Variable', sans-serif;
+}

@@ -1,0 +1,213 @@
+import { render } from '@testing-library/react';
+import { describe, expect, test } from 'vitest';
+import { axe } from 'vitest-axe';
+import { Button } from './button.js';
+
+function getButtonClasses(element: HTMLElement): string {
+  return element.className;
+}
+
+describe('Button hover inverse colors', () => {
+  test('default variant has transparent background on hover', () => {
+    const { getByRole } = render(<Button>Click me</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).toContain('hover:text-primary');
+  });
+
+  test('destructive variant has transparent background on hover in light mode', () => {
+    const { getByRole } = render(<Button variant="destructive">Delete</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    const classList = classes.split(' ');
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classList).not.toContain('hover:bg-white');
+    expect(classes).toContain('hover:text-destructive');
+  });
+
+  test('outline variant has transparent background on hover', () => {
+    const { getByRole } = render(<Button variant="outline">Outline</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).toContain('hover:text-foreground');
+  });
+
+  test('secondary variant has transparent background on hover', () => {
+    const { getByRole } = render(<Button variant="secondary">Secondary</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).toContain('hover:text-secondary-foreground');
+  });
+
+  test('default variant uses primary border color on hover', () => {
+    const { getByRole } = render(<Button>Click me</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border-primary');
+    expect(classes).not.toContain('hover:border-foreground');
+  });
+
+  test('outline variant border color does not change on hover', () => {
+    const { getByRole } = render(<Button variant="outline">Outline</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).not.toContain('hover:border-foreground');
+    expect(classes).not.toContain('hover:border-primary');
+  });
+});
+
+describe('Success button variant', () => {
+  test('success variant renders with success background and success-foreground text', () => {
+    const { getByRole } = render(<Button variant="success">New Project</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('bg-success');
+    expect(classes).toContain('text-success-foreground');
+  });
+
+  test('success variant has transparent background and success text on hover', () => {
+    const { getByRole } = render(<Button variant="success">New Project</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).toContain('hover:text-success');
+  });
+
+  test('success variant gets dashed border on hover', () => {
+    const { getByRole } = render(<Button variant="success">New Project</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border-dashed');
+  });
+
+  test('success variant gets transparent background on hover', () => {
+    const { getByRole } = render(<Button variant="success">New Project</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).not.toContain('hover:bg-white');
+  });
+});
+
+describe('Button hover dashed border', () => {
+  test('default variant gets dashed border on hover', () => {
+    const { getByRole } = render(<Button>Click me</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border');
+    expect(classes).toContain('hover:border-dashed');
+  });
+
+  test('destructive variant gets dashed border on hover', () => {
+    const { getByRole } = render(<Button variant="destructive">Delete</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border');
+    expect(classes).toContain('hover:border-dashed');
+  });
+
+  test('secondary variant gets dashed border on hover', () => {
+    const { getByRole } = render(<Button variant="secondary">Secondary</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border');
+    expect(classes).toContain('hover:border-dashed');
+  });
+
+  test('ghost variant gets dashed border on hover', () => {
+    const { getByRole } = render(<Button variant="ghost">Ghost</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border');
+    expect(classes).toContain('hover:border-dashed');
+  });
+
+  test('outline variant gets dashed border on hover', () => {
+    const { getByRole } = render(<Button variant="outline">Outline</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border-dashed');
+  });
+});
+
+describe('Cancel button variant', () => {
+  test('cancel variant renders without error', () => {
+    const { getByRole } = render(<Button variant="cancel">Cancel</Button>);
+    expect(getByRole('button')).toBeInTheDocument();
+  });
+
+  test('cancel variant has no background color change on hover', () => {
+    const { getByRole } = render(<Button variant="cancel">Cancel</Button>);
+    const classList = getButtonClasses(getByRole('button')).split(' ');
+    expect(classList).not.toContain('hover:bg-primary-foreground');
+    expect(classList).not.toContain('hover:bg-white');
+    expect(classList).not.toContain('hover:bg-accent');
+  });
+
+  test('cancel variant gets dashed border on hover in light mode', () => {
+    const { getByRole } = render(<Button variant="cancel">Cancel</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border-dashed');
+  });
+
+  test('cancel variant gets dashed border on hover', () => {
+    const { getByRole } = render(<Button variant="cancel">Cancel</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border-dashed');
+  });
+
+  test('cancel variant has no background change on hover in dark mode', () => {
+    const { getByRole } = render(<Button variant="cancel">Cancel</Button>);
+    const classList = getButtonClasses(getByRole('button')).split(' ');
+    expect(classList).not.toContain('dark:hover:bg-white');
+  });
+});
+
+describe('Button dark mode hover', () => {
+  test('destructive variant gets transparent background on hover', () => {
+    const { getByRole } = render(<Button variant="destructive">Delete</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).not.toContain('hover:bg-white');
+  });
+
+  test('outline variant gets transparent background on hover', () => {
+    const { getByRole } = render(<Button variant="outline">Outline</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).not.toContain('hover:bg-white');
+  });
+
+  test('outline variant gets dashed border on hover', () => {
+    const { getByRole } = render(<Button variant="outline">Outline</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border-dashed');
+  });
+
+  test('success variant gets transparent background on hover', () => {
+    const { getByRole } = render(<Button variant="success">New</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).not.toContain('hover:bg-white');
+  });
+});
+
+describe('Button accessibility', () => {
+  test('a text button has no axe violations', async () => {
+    const { container } = render(<Button>Save</Button>);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  test('an icon-only button with an accessible name has no axe violations', async () => {
+    const { container } = render(
+      <Button size="icon" aria-label="Close">
+        <svg aria-hidden="true" viewBox="0 0 16 16" />
+      </Button>
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  test('asChild renders the child element with the button styles', () => {
+    const { getByRole } = render(
+      <Button asChild>
+        <a href="/projects">Projects</a>
+      </Button>
+    );
+    const link = getByRole('link', { name: 'Projects' });
+    expect(link).toHaveAttribute('data-slot', 'button');
+    expect(link.className).toContain('bg-primary');
+  });
+
+  test('a disabled button is exposed as disabled', () => {
+    const { getByRole } = render(<Button disabled>Save</Button>);
+    expect(getByRole('button')).toBeDisabled();
+  });
+});
