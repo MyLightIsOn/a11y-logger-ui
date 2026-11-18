@@ -211,3 +211,12 @@ describe('Button accessibility', () => {
     expect(getByRole('button')).toBeDisabled();
   });
 });
+
+describe('Destructive button text colour', () => {
+  test('uses the destructive-foreground token, not a fixed white', () => {
+    const { getByRole } = render(<Button variant="destructive">Delete</Button>);
+    const classList = getByRole('button').className.split(' ');
+    expect(classList).toContain('text-destructive-foreground');
+    expect(classList).not.toContain('text-white');
+  });
+});

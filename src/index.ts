@@ -12,7 +12,29 @@ export {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './components/alert-dialog.js';
+export { Badge, badgeVariants } from './components/badge.js';
 export { Button, buttonVariants, type ButtonProps } from './components/button.js';
+export {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from './components/card.js';
+export {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from './components/dialog.js';
 export { Input } from './components/input.js';
 export { Label } from './components/label.js';
 export {
@@ -27,4 +49,7 @@ export {
   SelectTrigger,
   SelectValue,
 } from './components/select.js';
+export { Switch } from './components/switch.js';
+export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants } from './components/tabs.js';
+export { Textarea } from './components/textarea.js';
 export { cn } from './lib/cn.js';

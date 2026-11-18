@@ -13,11 +13,21 @@ function token(selector: string, name: string): string {
   return value.trim();
 }
 
-/** Relative luminance of an achromatic `oklch(L 0 0)` colour: linear sRGB equals L cubed. */
+/** Relative luminance (WCAG) of an opaque `oklch(L C h)` colour, converted through linear sRGB. */
 function luminance(value: string): number {
-  const m = /^oklch\(\s*([\d.]+)\s+0\s+0\s*\)$/.exec(value);
-  if (!m) throw new Error(`expected an achromatic opaque oklch() colour, got ${value}`);
-  return Number(m[1]) ** 3;
+  const m = /^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/.exec(value);
+  if (!m) throw new Error(`expected an opaque oklch(L C h) colour, got ${value}`);
+  const [L, C, h] = m.slice(1).map(Number) as [number, number, number];
+  const a = C * Math.cos((h * Math.PI) / 180);
+  const b = C * Math.sin((h * Math.PI) / 180);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const mm = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const clamp = (x: number) => Math.min(1, Math.max(0, x));
+  const r = clamp(4.0767416621 * l - 3.3077115913 * mm + 0.2309699292 * s);
+  const g = clamp(-1.2684380046 * l + 2.6097574011 * mm - 0.3413193965 * s);
+  const bl = clamp(-0.0041960863 * l - 0.7034186147 * mm + 1.707614701 * s);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
 }
 
 function contrast(a: string, b: string): number {
@@ -28,6 +38,10 @@ function contrast(a: string, b: string): number {
 describe('focus indicator contrast (WCAG 1.4.11)', () => {
   it('the helper matches a known pair (black on white is 21:1)', () => {
     expect(contrast('oklch(0 0 0)', 'oklch(1 0 0)')).toBeCloseTo(21, 5);
+  });
+
+  it('the helper handles coloured values (white on the light destructive red is about 5.3:1)', () => {
+    expect(contrast('oklch(1 0 0)', 'oklch(0.55 0.192 25.351)')).toBeCloseTo(5.35, 1);
   });
 
   it.each([':root', '.dark'])('--ring against --background is at least 3:1 in %s', (selector) => {
@@ -58,5 +72,24 @@ describe('focus indicator contrast (WCAG 1.4.11)', () => {
       /(?:ring|outline)-ring\/\d+/.test(readFileSync(f, 'utf8'))
     );
     expect(offenders).toEqual([]);
+  });
+});
+
+describe('destructive colour contrast (WCAG 1.4.3)', () => {
+  // Every surface the colour is drawn on as text: text-destructive is used for error messages.
+  const surfaces = ['background', 'muted', 'card', 'popover', 'form-background'];
+
+  describe.each([':root', '.dark'])('in %s', (selector) => {
+    it.each(surfaces)('--destructive text on --%s is at least 4.5:1', (surface) => {
+      expect(
+        contrast(token(selector, 'destructive'), token(selector, surface))
+      ).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it('--destructive-foreground on a --destructive fill is at least 4.5:1', () => {
+      expect(
+        contrast(token(selector, 'destructive-foreground'), token(selector, 'destructive'))
+      ).toBeGreaterThanOrEqual(4.5);
+    });
   });
 });
