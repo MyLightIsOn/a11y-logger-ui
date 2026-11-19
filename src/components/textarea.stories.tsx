@@ -8,6 +8,28 @@ const meta = {
   component: Textarea,
   args: { placeholder: 'Describe what a keyboard user experiences.' },
   decorators: [(Story) => <div className="max-w-md">{Story()}</div>],
+  parameters: {
+    docs: {
+      description: {
+        component: `Several lines of text: a description, a note, steps to reproduce.
+
+**Use it for**
+
+- Free text that may run past one line.
+
+**Avoid it for**
+
+- Short single-line values. Use Input.
+- Rich formatting. That is a different component.
+
+**Accessibility**
+
+- Label it as you would an Input: a visible Label with \`htmlFor\`, or an \`aria-label\`.
+- Mark an error with \`aria-invalid\` and describe it with \`aria-describedby\`. If there is a character limit, put it in the description too, so it is read with the field.
+- It is at least 64px tall, and the person using it can resize it.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Textarea>;
 
 export default meta;

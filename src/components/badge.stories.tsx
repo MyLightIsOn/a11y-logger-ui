@@ -9,6 +9,27 @@ const meta = {
   component: Badge,
   args: { children: 'Critical' },
   argTypes: { variant: { control: 'select', options: variants } },
+  parameters: {
+    docs: {
+      description: {
+        component: `A short label that says the status or type of something: Critical, Draft, WCAG 1.4.3.
+
+**Use it for**
+
+- One or two words next to the thing they describe.
+
+**Avoid it for**
+
+- Anything people need to act on. Use Button. A badge can be a link with \`asChild\`, for example to a criterion.
+- Carrying meaning with colour alone. Keep the words.
+
+**Accessibility**
+
+- The text is what gets read, so make it say the whole thing. "Critical" is better than a red dot.
+- Colour backs up the label. It does not replace it.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Badge>;
 
 export default meta;

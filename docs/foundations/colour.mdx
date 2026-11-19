@@ -1,0 +1,36 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+import { ColourPalette, ContrastTables } from '../blocks/ColourTokens';
+
+<Meta title="Foundations/Colour" />
+
+# Colour
+
+Colours are CSS variables in `theme.css`: one set on `:root` for light mode and one on `.dark` for dark mode. Tailwind exposes most of them as utilities, so `bg-primary` and `text-muted-foreground` follow the theme without any extra code.
+
+Use the token, not a colour value. A hard-coded colour stays the same in both modes and does not change when the theme does.
+
+## Tokens
+
+Every token, with its light and dark value. The values on this page are read from `theme.css`, so they are always the current ones.
+
+<Unstyled>
+  <ColourPalette />
+</Unstyled>
+
+## Contrast
+
+The components rely on two thresholds from WCAG 2.2. Text needs 4.5:1 against its background (1.4.3). The edge of a control, a divider that matters, and the focus indicator need 3:1 (1.4.11).
+
+Every ratio below is calculated from the tokens above. A row marked "Below" is a gap in the current tokens. It is a record of where things stand, not advice to copy. Fixing one means changing the token, which changes every app that uses it.
+
+<Unstyled>
+  <ContrastTables />
+</Unstyled>
+
+## Rules
+
+- Put text on a coloured fill in the matching foreground token: `text-primary-foreground` on `bg-primary`, `text-destructive-foreground` on `bg-destructive`. The foreground tokens are chosen to pass in both modes. A fixed white is not.
+- Do not use colour as the only signal. An error needs a message in words, joined to the field with `aria-describedby`. A status badge needs its label. Buttons change border and underline on hover as well as colour.
+- `destructive` is for errors and for actions that cannot be undone. `success` is for confirming or creating something. `ai` is for actions that produce AI-generated content. Do not borrow them for decoration.
+- Chart colours are for data. Do not use them for interface elements.

@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# A11y Logger design system
+
+The UI components and design tokens that the A11y Logger web app and browser extension share. The marketing site will move to them later. A change made here reaches every app that uses the package.
+
+The package is `@mylightison/a11y-logger-ui`. It is private, so installing it needs a GitHub token. The developer guide covers that.
+
+## What is in it
+
+- **Components.** Button, Input, Label, Select, AlertDialog, Dialog, Card, Badge, Textarea, Switch and Tabs. Each page has live examples, every variant and state, and guidance on when to use the component and when not to.
+- **Foundations.** The colour tokens, radius, type, spacing and focus rules in `theme.css`, for light and dark mode.
+- **This documentation.** The numbers on the foundations pages are read from the code, so they match what ships.
+
+## Where to start
+
+- Building with it? Read **Getting started, Developers**.
+- Designing with it? Read **Getting started, Designers**.
+- Adding or changing a component? Read **Contributing**.
+
+## Reading this site
+
+- Open a component and use the **Docs** tab for the guidance, every example on one page and the list of options. The **Canvas** tab shows one example at a time and has controls for changing it.
+- The theme switch in the toolbar flips between light and dark. Check both.
+- The **Accessibility** panel runs automated checks on the example in view. It finds contrast and labelling problems. It cannot tell you whether a label makes sense, so it does not replace testing with a keyboard and a screen reader.
+
+## Source of truth
+
+The code is the source of truth. There is no Figma file for this system. Anything you see here was built in code and is documented from the code.

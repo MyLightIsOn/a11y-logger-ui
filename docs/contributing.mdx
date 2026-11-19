@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Contributing" />
+
+# Contributing
+
+## Does it belong here?
+
+A component belongs in the package when it is a general building block with no product logic: no data fetching, no routing, no product wording. A component that knows about the product stays in the app. The plan-upgrade modal, the BYOK dialogs, the rich-text editor and the sortable table are examples.
+
+If only one app needs a component, it can stay in that app until a second one does.
+
+## Adding or changing a component
+
+1. Open an issue, or pick one. Say which apps need the change.
+2. Branch from `main`.
+3. Build the component in `src/components/name.tsx` and follow the rules below.
+4. Write the story in `name.stories.tsx`.
+5. Write the tests in `name.test.tsx`.
+6. Check it in Storybook, in light and dark, with the keyboard.
+7. Run `npm run changeset`, pick the bump and write one line about the change.
+8. Open a PR. CI runs the formatting check, the type check, the tests, the package build, the Storybook build and a changeset check.
+9. After the merge, the Release workflow opens a "Version Packages" PR. Merging that publishes the new version.
+
+## Rules for the component
+
+- Relative imports end in `.js`, for example `'../lib/cn.js'`.
+- Start the file with `'use client';` if the component uses state, effects, refs or event handlers of its own. The build fails if a built file loses the directive.
+- Use the package's own `cn` from `src/lib/cn.ts`. Do not import anything from an app.
+- Use tokens for colour (`bg-primary`), never a raw value. Put text on a coloured fill in the matching `-foreground` token.
+- Never draw a focus ring or outline at reduced opacity. The test fails on `ring-ring/50` and `outline-ring/50`.
+- Export the component from `src/index.ts`.
+
+## What the story needs
+
+- A playground story with controls.
+- One story for each variant and each size.
+- One story for each state: disabled, invalid, open or checked, where they apply.
+- A description in `parameters.docs.description.component` that says when to use the component, when not to, and what it needs to be accessible. Write it for someone who has not used the component before.
+
+## What the tests need
+
+- The role and the accessible name.
+- Keyboard behaviour, such as Escape closing a dialog or arrow keys moving between tabs.
+- Each variant is reported on the element.
+- No axe violations.
+- A `className` passed in is merged over the defaults.
+
+## Choosing the bump
+
+- **Patch.** A fix with no new options and nothing a person would notice by eye.
+- **Minor.** A new component, a new option or variant, or a visible change such as a colour or a size. While the package is below 1.0.0, visible changes are minor.
+- **Major.** Removing or renaming an option or an export, or changing behaviour that apps rely on. This applies from 1.0.0.
+
+A PR that changes nothing in the published package, such as docs or CI, still needs a changeset. Run `npx changeset --empty`.
+
+## Commands
+
+- `npm run storybook` starts this site on port 6006.
+- `npm test` runs the unit, accessibility and token tests.
+- `npm run type-check` checks the types.
+- `npm run format` fixes formatting.
+- `npm run build` builds the package into `dist/`.
+- `npm run build-storybook` builds this site.
+- `npm run changeset` records a change for the next release.
+
+## Before you ask for a review
+
+- The story shows every variant, size and state.
+- You checked light and dark mode.
+- You tabbed through it and the focus outline shows.
+- The Accessibility panel is clean.
+- The tests pass and the changeset is there.
+- The guidance in the story description matches what the component really does.

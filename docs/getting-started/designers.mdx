@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Designers" />
+
+# Getting started: designers
+
+This site is where you see what the interface is made of. The code is the source of truth, and there is no Figma file, so what you see here is exactly what ships.
+
+## Reading a component page
+
+- Pick a component in the sidebar under **Components**.
+- The **Docs** tab has the guidance, every example on one page, and a table of the options a developer can set.
+- The **Canvas** tab shows one example. The **Controls** panel at the bottom changes the variant, size and state live.
+- Use the theme switch in the toolbar. Check every example in light and dark.
+- Press Tab to move through an example and see the focus outline. Hover to see the hover style.
+- The **Accessibility** panel lists problems that software can find, such as low contrast or a missing label. An empty panel is a good sign. It is not proof the component is accessible.
+
+## Words you will hear
+
+- **Variant.** The kind of a component, such as a default, secondary or destructive button.
+- **Size.** How big it is.
+- **State.** What it looks like at a given moment: hover, focus, disabled or invalid.
+- **Token.** A named value in `theme.css`, like `--primary` or `--radius`. Change a token and every component that uses it changes.
+- **Foreground.** The colour of text and icons that sit on a coloured fill.
+
+## Checking your own designs
+
+Use token names, not colour values, when you hand something over. The Colour page lists every token with its light and dark value and the contrast ratios that matter. A row marked "Below" is a known gap, so do not copy that pairing.
+
+The sizes and radius on the Spacing and Radius pages are measured from the real components. If a mockup disagrees with them, the mockup is the one to change.
+
+## Asking for a change
+
+- **A small fix or a new variant.** Describe what a person is trying to do, where it appears, and what is wrong today. Add a screenshot. Open an issue in the a11y-logger-ui repository.
+- **A new token or a change to one.** Say what the value is today, what you want, and the contrast numbers for both. A token change reaches every app, so it needs a review.
+- **A new component.** Check first whether an existing component with a different variant covers it. If not, open an issue that names the apps that need it.
+
+If you work in code, the Contributing page has the steps.

@@ -1,0 +1,32 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+import { FontFamilyName, TypeScale } from '../blocks/Scales';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+The interface uses Geist. In this Storybook the body font resolves to <FontFamilyName />.
+
+The package does not load a font. Each app loads Geist its own way (`next/font` in the web app, Fontsource in the extension) and points `--font-sans` at it. If an app skips that step, text falls back to the browser's default sans-serif and every size on this page still applies.
+
+## Sizes and weights
+
+Components use Tailwind's default type scale and three weights. The sizes below are measured from real text, so they match what the browser draws.
+
+<Unstyled>
+  <TypeScale />
+</Unstyled>
+
+## How the components use them
+
+- Buttons and badges are `text-xs`. Labels, selects and tabs are `text-sm`.
+- Inputs and textareas are `text-base` on narrow screens and `text-sm` from the `md` breakpoint up. The larger size stops iOS from zooming the page when a field gets focus.
+- Dialog titles are `text-lg` and semibold. Card titles are semibold at the body size.
+- Labels are bold. Buttons, badges and tabs are medium. Titles are semibold.
+
+## Rules
+
+- Use a size from the scale. Do not set a pixel size.
+- Nothing readable goes below `text-xs`.
+- Pick the heading level for the page outline, then style it to fit. `CardTitle` and `DialogTitle` do not set a level for you, so put a real `h2` or `h3` inside a `CardTitle`.

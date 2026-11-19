@@ -1,0 +1,62 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+import { Button } from '../../src/components/button';
+import { Input } from '../../src/components/input';
+import { Label } from '../../src/components/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../../src/components/select';
+import { Switch } from '../../src/components/switch';
+import { FocusFacts } from '../blocks/FocusFacts';
+
+<Meta title="Foundations/Focus" />
+
+# Focus
+
+Anything you can reach with the keyboard shows a dashed outline when it has focus. The outline is thick and set away from the element, so it stays visible on any background and does not depend on colour to be noticed.
+
+<Unstyled>
+  <FocusFacts />
+</Unstyled>
+
+The rule lives in `theme.css` and applies to buttons, links, inputs, selects and textareas, so a new component gets it without any extra code.
+
+## Try it
+
+Click in the blank space here, then press Tab to move through the controls.
+
+<Unstyled>
+  <div className="my-6 flex flex-wrap items-center gap-8 p-6">
+    <Button>Button</Button>
+    <Input aria-label="Example input" className="w-40" placeholder="Input" />
+    <Select>
+      <SelectTrigger aria-label="Example select" className="w-40">
+        <SelectValue placeholder="Select" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="one">One</SelectItem>
+      </SelectContent>
+    </Select>
+    <span className="flex items-center gap-2">
+      <Switch id="focus-demo-switch" />
+      <Label htmlFor="focus-demo-switch">Switch</Label>
+    </span>
+  </div>
+</Unstyled>
+
+## Why it is built this way
+
+- It can be seen in light and dark mode. The colour follows the theme, and a test checks it for 3:1 against the page in both modes.
+- It does not rely on colour. The dashed line and the gap make it visible to people who cannot tell the colours apart.
+- It meets WCAG 2.4.7 (focus visible) and 1.4.11 (non-text contrast).
+
+## Rules
+
+- Do not remove it. Do not add `outline-none` to hide focus. The global rule is written outside Tailwind's layers, so it wins over utilities like `outline-none`.
+- A focus ring (`ring-ring`) can sit on top of the outline for extra emphasis. It must be full strength. A ring at reduced opacity (`ring-ring/50`) is too faint to count, and a test in this repo fails if one is added.
+- Leave room for it. The outline sits 4px away and is 4px wide, so it reaches about 8px outside the element. A parent with `overflow: hidden` or `overflow: auto` clips it. Add padding to scrolling containers, especially narrow panels.
+- Items inside a menu or a list box do not get the outline. They show hover and focus with a background change and an underline instead.

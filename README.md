@@ -32,6 +32,17 @@ Rules for code that ships in the package:
 - Use the package's own `cn` from `src/lib/cn.ts`, never an app's `@/lib/utils`.
 - Export every public component from `src/index.ts`.
 
+## Documentation pages
+
+The pages in Storybook come from two places.
+
+- Guidance for a component sits in the `description` of its story file, so it changes in the same PR as the component.
+- Everything else is MDX in `docs/`: the introduction, the getting-started pages, the contributing guide and the foundations pages (colour, typography, radius, spacing, focus).
+
+The foundations tables are built from `src/theme.css` and from the real components, so they change when the code does. Do not type a colour, size or contrast ratio into a page by hand. `docs/colour.ts` holds the contrast maths and is shared with `src/theme.test.ts`.
+
+When you write a page that uses the blocks in `docs/blocks/`, wrap them in `<Unstyled>`. Without it Storybook's own docs styles override the Tailwind classes. Nothing in `docs/` is published with the package.
+
 ## Storybook on Vercel
 
 Storybook is deployed by the `a11y-logger-ui` Vercel project: every PR gets a preview and a merge to

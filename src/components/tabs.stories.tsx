@@ -7,6 +7,31 @@ const meta = {
   component: Tabs,
   args: { defaultValue: 'issues' },
   argTypes: { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
+  parameters: {
+    docs: {
+      description: {
+        component: `Switches between views of the same content on one page: Issues, Pages, Report.
+
+**Use it for**
+
+- Two to six sections the person might jump between.
+- The default look for a contained control, \`line\` for a lighter underline, and \`segmented\` for a joined button group.
+
+**Avoid it for**
+
+- Moving between pages. Use links.
+- Steps that must be done in order. Use a page for each step.
+- Nesting one set of tabs inside another.
+
+**Accessibility**
+
+- Name the list with \`aria-label\` on TabsList.
+- The left and right arrow keys move between tabs and the panel changes with the tab. In a vertical set, use up and down.
+- Each panel is named by its tab, so keep tab labels short and specific.
+- The arrow keys skip a disabled tab.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Tabs>;
 
 export default meta;
