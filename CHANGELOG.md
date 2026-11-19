@@ -1,5 +1,11 @@
 # @mylightison/a11y-logger-ui
 
+## 0.2.1
+
+### Patch Changes
+
+- 8c72e5a: Documentation only: Storybook gains an introduction, getting-started pages for developers and designers, a contributing guide, foundations pages (colour with measured contrast, typography, radius, spacing and focus) and usage guidance on every component page. No change to the published package.
+
 ## 0.2.0
 
 ### Minor Changes
