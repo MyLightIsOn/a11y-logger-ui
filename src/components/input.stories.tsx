@@ -12,6 +12,30 @@ const meta = {
     disabled: { control: 'boolean' },
   },
   decorators: [(Story) => <div className="max-w-sm">{Story()}</div>],
+  parameters: {
+    docs: {
+      description: {
+        component: `A single line of text: a name, an email, a URL, a search term. Pick the \`type\` that matches (\`email\`, \`url\`, \`number\`, \`search\`, \`password\`) so phones show the right keyboard.
+
+**Use it for**
+
+- Short free text.
+
+**Avoid it for**
+
+- Several lines of text. Use Textarea.
+- Choosing from a known list. Use Select.
+- Describing the field with a placeholder alone. A placeholder disappears as soon as someone types.
+
+**Accessibility**
+
+- Give every input a visible Label, joined with \`htmlFor\` and \`id\`. With no visible label, set \`aria-label\`.
+- Mark an error with \`aria-invalid\` and point \`aria-describedby\` at a message that says what is wrong and how to fix it. The red border on its own is not enough.
+- The text is 16px on narrow screens so iOS does not zoom in when the field gets focus.
+- How visible the border is depends on the \`--input\` token. The Colour page shows its contrast.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Input>;
 
 export default meta;

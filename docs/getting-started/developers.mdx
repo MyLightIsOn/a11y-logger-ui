@@ -1,0 +1,95 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Developers" />
+
+# Getting started: developers
+
+## 1. Get access
+
+The package is private on GitHub Packages. To install it you need two things:
+
+- Access to the package. Ask a maintainer to add your GitHub account.
+- A classic personal access token with the `read:packages` scope, available to npm as `NODE_AUTH_TOKEN`. Add this to your shell profile:
+
+```sh
+export NODE_AUTH_TOKEN=your-token-here
+```
+
+Open a new terminal afterwards so the variable is set.
+
+## 2. Point npm at GitHub Packages
+
+Add an `.npmrc` to the root of your project:
+
+```ini
+@mylightison:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
+```
+
+The file holds no secret, only the name of the variable, so commit it.
+
+## 3. Install
+
+```sh
+npm install @mylightison/a11y-logger-ui
+```
+
+Your app also needs these installed, because the package expects to share them with you instead of bundling its own copy:
+
+- `react` and `react-dom` 19
+- `tailwindcss` 4
+- `radix-ui` 1.8.1 or later
+- `lucide-react`, either 0.574 or any 1.x
+
+## 4. Import the theme
+
+In your main stylesheet, import the theme after Tailwind:
+
+```css
+@import 'tailwindcss';
+@import '@mylightison/a11y-logger-ui/theme.css';
+```
+
+That one line brings in the light and dark tokens, the `dark` variant, the focus rules, the base styles, the enter and exit animations, and the Tailwind classes the components use. You do not add an `@source` line for the package, and you should not import `tw-animate-css` yourself.
+
+Fonts are the one thing it leaves to you. Load Geist however your framework prefers, then point `--font-sans` at it:
+
+```css
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+}
+```
+
+Dark mode is a `dark` class on an ancestor, usually `<html>`. In a Next.js app, `next-themes` with `attribute="class"` does this.
+
+## 5. Use the components
+
+```tsx
+import { Button, Card, CardHeader, CardTitle } from '@mylightison/a11y-logger-ui';
+
+export function Example() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>
+          <h2>Northgate audit</h2>
+        </CardTitle>
+      </CardHeader>
+      <Button>Open</Button>
+    </Card>
+  );
+}
+```
+
+In a Next.js app, the components that need the browser (Select, Dialog, AlertDialog, Switch, Tabs and Label) already declare `'use client'`. You can import any of them from a Server Component without adding it yourself.
+
+## Updating
+
+The package follows semantic versioning. While it is below 1.0.0, a minor version can change how things look, so read the changelog on the GitHub release before you update. Dependabot or Renovate opens the update PR, and your tests are the check.
+
+## When something goes wrong
+
+- **A 404 when installing.** The token is missing, has the wrong scope, or your account has no access to the package. Check `NODE_AUTH_TOKEN` is set in the shell you ran npm from.
+- **A 403 in GitHub Actions.** The repository is not listed under the package's Manage Actions access with the Read role, or the workflow has no `packages: read` permission.
+- **A 401 or 404 in a Vercel build.** Add `NODE_AUTH_TOKEN` to the project's environment variables.
+- **Components render unstyled.** The theme import is missing, or it comes before `@import 'tailwindcss'`.

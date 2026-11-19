@@ -16,6 +16,28 @@ const meta = {
   title: 'Components/Card',
   component: Card,
   decorators: [(Story) => <div className="max-w-md">{Story()}</div>],
+  parameters: {
+    docs: {
+      description: {
+        component: `Groups related information in one box.
+
+**Use it for**
+
+- A summary of one thing: a project, an assessment, a report.
+- A few related facts and actions that belong together.
+
+**Avoid it for**
+
+- Wrapping a whole page, or putting a card inside a card.
+- Making the whole card a click target with an \`onClick\` on the box. Put a link on the title instead, so keyboard and screen reader users can reach it.
+
+**Accessibility**
+
+- \`CardTitle\` renders a \`div\`, not a heading. Put a real heading inside it at the right level for the page.
+- Write the parts in the order they should be read: title, description, content, footer.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Card>;
 
 export default meta;

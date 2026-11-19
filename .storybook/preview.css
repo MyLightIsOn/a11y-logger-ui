@@ -6,3 +6,10 @@
 @theme inline {
   --font-sans: 'Geist Variable', sans-serif;
 }
+
+/* In dark mode the docs container switches Storybook's own colours. These rules put the theme's
+   background behind the docs page and the example previews, so they match the components. */
+.dark .sbdocs-wrapper,
+.dark .sbdocs .docs-story {
+  background-color: var(--background);
+}

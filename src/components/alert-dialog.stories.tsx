@@ -16,6 +16,29 @@ import { Button } from './button.js';
 const meta = {
   title: 'Components/AlertDialog',
   component: AlertDialog,
+  parameters: {
+    docs: {
+      description: {
+        component: `Stops the person to confirm something with consequences, usually an action that cannot be undone, such as deleting an issue.
+
+**Use it for**
+
+- A confirmation with two choices: go ahead, or cancel.
+
+**Avoid it for**
+
+- Forms or anything with fields. Use Dialog.
+- Messages that need no decision. Use inline text.
+
+**Accessibility**
+
+- It needs a title and a description. A screen reader reads both when it opens.
+- Focus starts on Cancel, the safe choice, and returns to the trigger when the dialog closes. Escape cancels. Clicking outside does not close it.
+- The action is destructive by default. For a confirmation that is not destructive, pass \`variant="default"\` to AlertDialogAction.
+- Name the action after what it does, "Delete issue", not "OK".`,
+      },
+    },
+  },
 } satisfies Meta<typeof AlertDialog>;
 
 export default meta;

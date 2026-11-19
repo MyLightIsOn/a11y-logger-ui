@@ -1,0 +1,29 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+import { ComponentSizes } from '../blocks/Scales';
+
+<Meta title="Foundations/Spacing and sizes" />
+
+# Spacing and sizes
+
+There is no custom spacing scale. Spacing is Tailwind's default, in steps of 4px: `p-2` is 8px, `p-4` is 16px and `gap-6` is 24px. Components are built from those steps, so a layout built from the same steps lines up with them.
+
+## Component sizes
+
+Measured from the rendered components, so the numbers are the real ones.
+
+<Unstyled>
+  <ComponentSizes />
+</Unstyled>
+
+## Small targets
+
+WCAG 2.2 asks for pointer targets of at least 24 by 24 CSS pixels (2.5.8), with exceptions for targets that have enough space around them. Compare the heights above before you use a size on a touch screen.
+
+The Switch is shorter than 24px at both sizes. Put the Switch next to a `Label` with `htmlFor`, so a tap on the text toggles it too.
+
+## Rules
+
+- Use the spacing steps. Do not use odd values like `p-[13px]`.
+- Prefer the default Button size. Use `xs` and `icon-xs` where space is tight and the pointer is a mouse.
+- Keep targets apart. Two small buttons side by side need a gap.

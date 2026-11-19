@@ -42,6 +42,31 @@ const meta = {
     disabled: { control: 'boolean' },
     asChild: { control: false },
   },
+  parameters: {
+    docs: {
+      description: {
+        component: `A button starts an action: save a form, open a dialog, run a scan. If it takes the person to another page, it is a link, so render a link with the button's look using \`asChild\`.
+
+**Use it for**
+
+- One main action per view, in the default variant.
+- Secondary and outline for the actions next to it, and ghost for quiet toolbar actions.
+- Destructive when the action cannot be undone, success when it creates something, ai when it generates content with AI, and cancel to back out of a form or dialog.
+
+**Avoid it for**
+
+- Navigation. Use \`asChild\` with an \`a\` or your router's link.
+- Two default buttons side by side. If both look equally important, neither is.
+
+**Accessibility**
+
+- The text is the accessible name. An icon-only button must have an \`aria-label\`.
+- A disabled button cannot take focus, so keyboard users skip it. If people need to find out why it is disabled, leave it enabled and explain, or use \`aria-disabled\` and ignore the click yourself.
+- On hover the fill gives way to a dashed border and underlined text, so the change does not depend on colour. Focus draws the dashed outline described on the Focus page.
+- The default and lg sizes are both 40px tall, and lg is wider. The xs size is 24px tall, the smallest a touch target should be.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Button>;
 
 export default meta;

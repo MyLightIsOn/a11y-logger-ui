@@ -7,6 +7,27 @@ const meta = {
   title: 'Components/Label',
   component: Label,
   args: { children: 'Project name' },
+  parameters: {
+    docs: {
+      description: {
+        component: `Names a form control. Clicking the label focuses or toggles its control.
+
+**Use it for**
+
+- Every Input, Textarea, Select and Switch. Join them with \`htmlFor\` on the label and \`id\` on the control.
+
+**Avoid it for**
+
+- Headings, or captions that do not belong to a control.
+
+**Accessibility**
+
+- Say what the field is, not what to do with it: "Project name", not "Enter a name here".
+- For a required field, say so in the text, for example "Project name (required)". An asterisk or a colour on its own is not announced.
+- To dim the label when its control is disabled, put the control before the label in the markup and give it the \`peer\` class, as in the DisabledControl example.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Label>;
 
 export default meta;

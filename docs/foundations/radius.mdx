@@ -1,0 +1,26 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+
+import { RadiusScale } from '../blocks/Scales';
+
+<Meta title="Foundations/Radius" />
+
+# Radius
+
+One variable, `--radius`, sets the base corner size. The Tailwind steps (`rounded-sm`, `rounded-md` and so on) are worked out from it in `theme.css`, so changing the base moves the whole scale.
+
+The table shows what each utility resolves to in the current theme. At the current base the smallest steps are close to square, so check the numbers before you pick one.
+
+<Unstyled>
+  <RadiusScale />
+</Unstyled>
+
+## How the components use it
+
+- Button, Input, Card and the segmented Tabs use a fixed `rounded-[4px]`. They do not follow `--radius`.
+- Select, Textarea and Dialog use the scale: `rounded-md` for Select and Textarea, `rounded-lg` for Dialog and AlertDialog.
+- Badge and Switch are fully round.
+
+## Rules
+
+- Take a radius from the scale or use the fixed 4px for controls. Do not invent a new value.
+- Nested rounded shapes need a smaller inner radius than the outer one. Otherwise the gap between them looks uneven at the corners.

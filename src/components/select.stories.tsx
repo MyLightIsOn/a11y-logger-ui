@@ -15,6 +15,30 @@ import {
 const meta = {
   title: 'Components/Select',
   component: Select,
+  parameters: {
+    docs: {
+      description: {
+        component: `Pick one option from a list.
+
+**Use it for**
+
+- Five or more options, or a list that changes.
+- Narrow spaces. With \`className="w-full"\` on the trigger and \`position="popper"\` on the content, it fills its container and opens below it. See FullWidthBelowTrigger.
+
+**Avoid it for**
+
+- Two to four options that fit on screen. Radio buttons show every choice at once.
+- Commands or navigation. A select sets a value. Use a menu for commands.
+
+**Accessibility**
+
+- The trigger is a combobox. Name it with a Label (\`htmlFor\` matching the trigger's \`id\`) or an \`aria-label\`.
+- Enter or Space opens it, the arrow keys move, typing jumps to a matching option, and Escape closes it.
+- An option's value cannot be an empty string. Use the placeholder for the empty state.
+- Mark an error with \`aria-invalid\` on the trigger and describe it with \`aria-describedby\`.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Select>;
 
 export default meta;

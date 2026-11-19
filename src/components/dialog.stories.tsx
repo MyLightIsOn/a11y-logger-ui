@@ -17,6 +17,30 @@ import { Label } from './label.js';
 const meta = {
   title: 'Components/Dialog',
   component: Dialog,
+  parameters: {
+    docs: {
+      description: {
+        component: `A modal window for a short task: a form, a choice with some detail, a preview.
+
+**Use it for**
+
+- Work that needs the person's full attention and is quick to finish.
+
+**Avoid it for**
+
+- Confirming something that cannot be undone. Use AlertDialog.
+- Long or multi-step flows. Use a page.
+- Information someone should keep reading while they work. Use the page or a panel.
+
+**Accessibility**
+
+- It needs a title. Add a description when there is context to give.
+- Focus moves into the dialog, stays inside until it closes, and returns to the trigger.
+- Escape and the close button dismiss it. \`showCloseButton={false}\` removes the corner button, so give the footer a way out.
+- The page behind it is not available while it is open.`,
+      },
+    },
+  },
 } satisfies Meta<typeof Dialog>;
 
 export default meta;
