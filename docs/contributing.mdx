@@ -57,7 +57,8 @@ A PR that changes nothing in the published package, such as docs or CI, still ne
 ## Commands
 
 - `npm run storybook` starts this site on port 6006.
-- `npm test` runs the unit, accessibility and token tests.
+- `npm test` runs the unit, accessibility and token tests in jsdom. It is quick.
+- `npm run test:stories` opens every story in a real browser, once in light and once in dark, and fails on accessibility violations such as low contrast or a missing name. It needs Chromium, so run `npx playwright install chromium` once first.
 - `npm run type-check` checks the types.
 - `npm run format` fixes formatting.
 - `npm run build` builds the package into `dist/`.
@@ -70,5 +71,5 @@ A PR that changes nothing in the published package, such as docs or CI, still ne
 - You checked light and dark mode.
 - You tabbed through it and the focus outline shows.
 - The Accessibility panel is clean.
-- The tests pass and the changeset is there.
+- `npm test` and `npm run test:stories` pass, and the changeset is there.
 - The guidance in the story description matches what the component really does.
