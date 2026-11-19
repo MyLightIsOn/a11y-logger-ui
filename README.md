@@ -1,8 +1,8 @@
 # a11y-logger-ui
 
 The A11y Logger design system: the UI components and design tokens shared by the web app
-(`a11y-logger-cloud`), the browser extension (`a11y-logger-extension`) and the marketing site
-(`a11y-logger-site`). Storybook documents every component and is the place to build and inspect them.
+(`a11y-logger-cloud`) and the browser extension (`a11y-logger-extension`). Storybook documents every
+component and is the place to build and inspect them.
 
 The plan and its decisions are in [issue #1](https://github.com/MyLightIsOn/a11y-logger-ui/issues/1).
 
@@ -11,7 +11,8 @@ The plan and its decisions are in [issue #1](https://github.com/MyLightIsOn/a11y
 ```sh
 npm install
 npm run storybook     # component workbench at http://localhost:6006
-npm test              # unit, accessibility (axe) and token contrast tests
+npm test              # unit, axe and token contrast tests (jsdom, fast)
+npm run test:stories  # every story in a real browser, light and dark, with axe checks
 npm run type-check
 npm run build         # writes dist/
 ```

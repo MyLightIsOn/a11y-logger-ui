@@ -29,8 +29,8 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && cp src/theme.css dist/theme.css && node scripts/check-build.mjs",
     "type-check": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "storybook": "storybook dev -p 6006",
@@ -38,7 +38,8 @@
     "prepack": "npm run build",
     "changeset": "changeset",
     "version": "changeset version && npm install --package-lock-only",
-    "release": "changeset publish"
+    "release": "changeset publish",
+    "test:stories": "vitest run --project stories-light --project stories-dark"
   },
   "peerDependencies": {
     "lucide-react": "^0.574.0 || ^1.0.0",
@@ -59,6 +60,7 @@
     "@storybook/addon-a11y": "^10.6.7",
     "@storybook/addon-docs": "^10.6.7",
     "@storybook/addon-themes": "^10.6.7",
+    "@storybook/addon-vitest": "^10.6.7",
     "@storybook/react-vite": "^10.6.7",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^7.0.1",
@@ -69,8 +71,11 @@
     "@types/react-dom": "^19.3.0",
     "@vercel/functions": "^3.11.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/browser": "^4.1.12",
+    "@vitest/browser-playwright": "^4.1.12",
     "jsdom": "^29.1.1",
     "lucide-react": "^1.74.0",
+    "playwright": "^1.65.1",
     "prettier": "^3.10.1",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",

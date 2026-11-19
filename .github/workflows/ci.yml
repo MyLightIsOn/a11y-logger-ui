@@ -27,6 +27,9 @@ jobs:
       - run: npm run format:check
       - run: npm run type-check
       - run: npm test
+      # Opens every story in Chromium, in light and dark, and fails on accessibility violations.
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:stories
       - run: npm run build
       - run: npm run build-storybook
 
