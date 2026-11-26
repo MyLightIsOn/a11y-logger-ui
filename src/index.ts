@@ -24,6 +24,12 @@ export {
   CardTitle,
 } from './components/card.js';
 export {
+  DataTable,
+  type DataTableColumn,
+  type DataTableLabels,
+  type DataTableProps,
+} from './components/data-table.js';
+export {
   Dialog,
   DialogClose,
   DialogContent,
@@ -37,6 +43,7 @@ export {
 } from './components/dialog.js';
 export { Input } from './components/input.js';
 export { Label } from './components/label.js';
+export { PageCard, type PageCardProps } from './components/page-card.js';
 export {
   Select,
   SelectContent,
