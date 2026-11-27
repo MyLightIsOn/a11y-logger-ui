@@ -56,6 +56,12 @@ export {
   SelectTrigger,
   SelectValue,
 } from './components/select.js';
+export {
+  SeverityBadge,
+  type SeverityBadgeProps,
+  type SeverityLevel,
+} from './components/severity-badge.js';
+export { StatusBadge, type StatusBadgeProps, type StatusTone } from './components/status-badge.js';
 export { Switch } from './components/switch.js';
 export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants } from './components/tabs.js';
 export { Textarea } from './components/textarea.js';

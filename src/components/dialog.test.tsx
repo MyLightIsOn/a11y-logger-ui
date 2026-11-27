@@ -15,18 +15,20 @@ import {
   DialogTrigger,
 } from './dialog.js';
 
-function Example(props: { showCloseButton?: boolean; footerClose?: boolean } = {}) {
+function Example(
+  props: { showCloseButton?: boolean; footerClose?: boolean; closeLabel?: string } = {}
+) {
   return (
     <Dialog>
       <DialogTrigger asChild>
         <Button>Rename</Button>
       </DialogTrigger>
-      <DialogContent showCloseButton={props.showCloseButton}>
+      <DialogContent showCloseButton={props.showCloseButton} closeLabel={props.closeLabel}>
         <DialogHeader>
           <DialogTitle>Rename project</DialogTitle>
           <DialogDescription>Shown to your whole team.</DialogDescription>
         </DialogHeader>
-        <DialogFooter showCloseButton={props.footerClose}>
+        <DialogFooter showCloseButton={props.footerClose} closeLabel={props.closeLabel}>
           <DialogClose asChild>
             <Button variant="cancel">Cancel</Button>
           </DialogClose>
@@ -70,6 +72,13 @@ describe('Dialog', () => {
     await open();
     await userEvent.click(screen.getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  test('closeLabel renames the corner button and the footer Close button', async () => {
+    render(<Example closeLabel="Fermer" footerClose />);
+    await open();
+    expect(screen.getAllByRole('button', { name: 'Fermer' })).toHaveLength(2);
+    expect(screen.queryByRole('button', { name: 'Close' })).not.toBeInTheDocument();
   });
 
   test('showCloseButton={false} removes the corner button', async () => {
