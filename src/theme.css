@@ -91,7 +91,7 @@
   --ring: oklch(0.067 0 0);
   --success: oklch(0.527 0.129 151);
   --success-foreground: oklch(1 0 0);
-  --ai: oklch(0.546 0.141 283.103);
+  --ai: oklch(0.5 0.141 283.103);
   --ai-background: oklch(0.943 0.025 268.845 / 0.45);
   --form-background: oklch(1 0 0);
   --tags: oklch(0.829 0 0 / 0.3);
@@ -138,7 +138,7 @@
   --ring: oklch(0.93 0 0);
   --success: oklch(0.72 0.17 151);
   --success-foreground: oklch(0 0 0);
-  --ai: oklch(0.55 0.16 277);
+  --ai: oklch(0.5 0.16 277);
   --ai-background: oklch(0.943 0.025 268.845);
   --form-background: oklch(0.13 0 0);
   --tags: oklch(0.4 0 0);
