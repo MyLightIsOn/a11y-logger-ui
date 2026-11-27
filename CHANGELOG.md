@@ -1,5 +1,12 @@
 # @mylightison/a11y-logger-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- f24c4b3: Add SeverityBadge (four levels, each with its own solid shape) and StatusBadge (six tones). Both take their words as a `label` prop so apps can translate them. DialogContent and DialogFooter gain a `closeLabel` prop for the Close button text.
+- f24c4b3: Add PageCard, the container page content sits in, and DataTable, a table with sortable headings, optional pages, and loading, error and empty states.
+
 ## 0.2.1
 
 ### Patch Changes
