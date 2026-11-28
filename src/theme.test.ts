@@ -69,3 +69,19 @@ describe('destructive colour contrast (WCAG 1.4.3)', () => {
     });
   });
 });
+
+describe('AI colour contrast (WCAG 1.4.3)', () => {
+  // --ai is the text and border colour of AI-generated content. It sits on --ai-background, which is
+  // translucent in light mode, so the check uses its full-strength colour: the lightest surface the
+  // text can be drawn on, and what tools that ignore transparency measure.
+  const tint = 'oklch(0.943 0.025 268.845)';
+
+  it.each([':root', '.dark'])('--ai text on the AI tint is at least 4.5:1 in %s', (selector) => {
+    expect(contrast(token(selector, 'ai'), tint)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('the AI tint in the stylesheet is the one the test uses, so the check stays honest', () => {
+    expect(token('.dark', 'ai-background')).toBe(tint);
+    expect(token(':root', 'ai-background')).toMatch(/^oklch\(0\.943 0\.025 268\.845 \/ 0\.45\)$/);
+  });
+});
