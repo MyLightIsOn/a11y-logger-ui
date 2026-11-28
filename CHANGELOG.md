@@ -1,5 +1,11 @@
 # @mylightison/a11y-logger-ui
 
+## 0.3.1
+
+### Patch Changes
+
+- 2a61ea5: Darken the `--ai` colour in light and dark mode so AI text on the AI tint reaches 4.5:1 (it was 4.36:1 and 4.29:1).
+
 ## 0.3.0
 
 ### Minor Changes
