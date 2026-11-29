@@ -71,6 +71,17 @@ describe('AlertDialog buttons with an icon', () => {
   });
 });
 
+describe('AlertDialogCancel', () => {
+  test('is an outline button by default', async () => {
+    render(<DeleteDialog />);
+    await userEvent.click(screen.getByRole('button', { name: 'Delete issue' }));
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveAttribute(
+      'data-variant',
+      'outline'
+    );
+  });
+});
+
 describe('AlertDialog button icon position', () => {
   test('an end icon comes after the text', async () => {
     render(<IconDialog position="end" />);

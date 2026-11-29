@@ -5,8 +5,12 @@ import { Slot } from 'radix-ui';
 
 import { cn } from '../lib/cn.js';
 
+/** The look of the outline variant. `cancel` is the same, kept so existing code still works. */
+const OUTLINE =
+  'border border-control bg-background text-foreground hover:bg-transparent hover:border-dashed hover:text-foreground hover:underline';
+
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[4px] text-xs font-medium transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none a11y-focus",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[4px] text-xs font-medium transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none a11y-focus",
   {
     variants: {
       variant: {
@@ -14,8 +18,7 @@ const buttonVariants = cva(
           'bg-primary text-primary-foreground border border-transparent hover:bg-transparent hover:border-dashed hover:border-primary hover:text-primary hover:underline',
         destructive:
           'bg-destructive text-destructive-foreground border border-transparent focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 hover:bg-transparent hover:border-dashed hover:border-destructive hover:text-destructive hover:underline',
-        outline:
-          'border border-border bg-background text-foreground dark:border-border hover:bg-transparent hover:border-dashed hover:text-foreground hover:underline',
+        outline: OUTLINE,
         secondary:
           'bg-secondary text-secondary-foreground border border-transparent hover:bg-transparent hover:border-dashed hover:border-secondary hover:text-secondary-foreground hover:underline',
         ghost:
@@ -25,8 +28,8 @@ const buttonVariants = cva(
         ai: 'bg-ai text-white border border-transparent focus-visible:ring-ai/20 dark:focus-visible:ring-ai/40 hover:bg-transparent hover:border-dashed hover:border-ai hover:text-ai hover:underline',
         'ai-outline':
           'border border-ai bg-ai-background text-ai focus-visible:ring-ai/20 dark:focus-visible:ring-ai/40 hover:border-dashed hover:underline',
-        cancel:
-          'border border-border text-foreground hover:bg-transparent hover:border-dashed hover:text-foreground hover:underline',
+        /** @deprecated The same as `outline`. Use `outline`. */
+        cancel: OUTLINE,
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {

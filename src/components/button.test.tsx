@@ -327,3 +327,31 @@ describe('Button icon prop', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe('Button outline border and the cancel alias', () => {
+  test('the outline variant draws its edge in the control colour, so it can be seen', () => {
+    render(<Button variant="outline">Outline</Button>);
+    const classes = screen.getByRole('button').className;
+    expect(classes).toContain('border-control');
+    expect(classes).not.toContain('border-border');
+  });
+
+  test('cancel looks exactly like outline', () => {
+    const outline = render(<Button variant="outline">A</Button>).getByRole('button').className;
+    const cancel = render(<Button variant="cancel">B</Button>).getByRole('button', {
+      name: 'B',
+    }).className;
+    expect(cancel).toBe(outline);
+  });
+});
+
+describe('Button aria-disabled', () => {
+  test('is dimmed and takes no pointer events, like a disabled button, but stays focusable', () => {
+    render(<Button aria-disabled="true">Save</Button>);
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button.className).toContain('aria-disabled:opacity-50');
+    expect(button.className).toContain('aria-disabled:pointer-events-none');
+    button.focus();
+    expect(document.activeElement).toBe(button);
+  });
+});
