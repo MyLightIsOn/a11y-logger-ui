@@ -1,5 +1,11 @@
 # @mylightison/a11y-logger-ui
 
+## 0.4.0
+
+### Minor Changes
+
+- 674178d: Add the `ai-outline` Button variant: the AI border and text on a tinted fill, for an AI action that sits quietly beside other buttons. The solid `ai` variant is unchanged.
+
 ## 0.3.1
 
 ### Patch Changes
