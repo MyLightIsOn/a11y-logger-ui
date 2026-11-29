@@ -266,6 +266,36 @@ describe('Button icon prop', () => {
     expect(button.firstElementChild).toHaveAttribute('aria-hidden', 'true');
   });
 
+  test('is before the text by default, and after it with iconPosition="end"', () => {
+    render(
+      <>
+        <Button icon={PlusIcon}>First</Button>
+        <Button icon={PlusIcon} iconPosition="end">
+          Last
+        </Button>
+      </>
+    );
+    expect(
+      screen.getByRole('button', { name: 'First' }).firstElementChild?.tagName.toLowerCase()
+    ).toBe('svg');
+    const last = screen.getByRole('button', { name: 'Last' });
+    expect(last.lastElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(last.firstChild?.nodeType).toBe(Node.TEXT_NODE);
+    expect(last.lastElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('with asChild an end icon goes inside the link, after its text', () => {
+    const { container } = render(
+      <Button asChild icon={PlusIcon} iconPosition="end">
+        <a href="/issues">Issues</a>
+      </Button>
+    );
+    const link = screen.getByRole('link', { name: 'Issues' });
+    expect(link.lastElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(link.firstChild?.nodeType).toBe(Node.TEXT_NODE);
+    expect(container.firstElementChild).toBe(link);
+  });
+
   test('draws no icon without the prop', () => {
     render(<Button>Save</Button>);
     expect(screen.getByRole('button').querySelector('svg')).toBeNull();

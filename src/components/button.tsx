@@ -54,6 +54,11 @@ type ButtonProps = React.ComponentProps<'button'> &
     asChild?: boolean;
     /** An icon shown before the text. It is decoration: hidden from screen readers, so the text stays the name. */
     icon?: LucideIcon;
+    /**
+     * Which side of the text the icon is on. `start` is before the text and `end` after it. They follow the text
+     * direction, so in a right-to-left language `start` is on the right.
+     */
+    iconPosition?: 'start' | 'end';
   };
 
 function Button({
@@ -62,6 +67,7 @@ function Button({
   size = 'default',
   asChild = false,
   icon: Icon,
+  iconPosition = 'start',
   children,
   ...props
 }: ButtonProps) {
@@ -76,8 +82,9 @@ function Button({
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     >
-      {Icon ? <Icon aria-hidden="true" /> : null}
+      {Icon && iconPosition === 'start' ? <Icon aria-hidden="true" /> : null}
       <Slot.Slottable>{children}</Slot.Slottable>
+      {Icon && iconPosition === 'end' ? <Icon aria-hidden="true" /> : null}
     </Comp>
   );
 }

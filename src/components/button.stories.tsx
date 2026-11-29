@@ -112,7 +112,9 @@ export const Sizes: Story = {
 
 /**
  * The `icon` prop puts a decorative icon before the text. It is hidden from screen readers, so the text stays the
- * button's name. It works with every variant, and with `asChild`, where the icon goes inside the link.
+ * button's name. It works with every variant, and with `asChild`, where the icon goes inside the link. It is before
+ * the text by default; `iconPosition="end"` puts it after, which suits a button that leaves the page or opens a menu.
+ * The sides follow the text direction, so in a right-to-left language the start is on the right.
  */
 export const WithIcon: Story = {
   render: (args) => (
@@ -126,7 +128,7 @@ export const WithIcon: Story = {
       <Button {...args} variant="destructive" icon={Trash2Icon}>
         Delete
       </Button>
-      <Button asChild variant="secondary" icon={ExternalLinkIcon}>
+      <Button asChild variant="secondary" icon={ExternalLinkIcon} iconPosition="end">
         <a href="https://example.com">Open the docs</a>
       </Button>
     </div>

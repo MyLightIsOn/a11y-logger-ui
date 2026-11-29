@@ -132,11 +132,12 @@ function AlertDialogAction({
   variant = 'destructive',
   size = 'default',
   icon,
+  iconPosition,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action> &
-  Pick<React.ComponentProps<typeof Button>, 'variant' | 'size' | 'icon'>) {
+  Pick<React.ComponentProps<typeof Button>, 'variant' | 'size' | 'icon' | 'iconPosition'>) {
   return (
-    <Button variant={variant} size={size} icon={icon} asChild>
+    <Button variant={variant} size={size} icon={icon} iconPosition={iconPosition} asChild>
       <AlertDialogPrimitive.Action
         data-slot="alert-dialog-action"
         className={cn(className)}
@@ -151,11 +152,12 @@ function AlertDialogCancel({
   variant = 'cancel',
   size = 'default',
   icon,
+  iconPosition,
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel> &
-  Pick<React.ComponentProps<typeof Button>, 'variant' | 'size' | 'icon'>) {
+  Pick<React.ComponentProps<typeof Button>, 'variant' | 'size' | 'icon' | 'iconPosition'>) {
   return (
-    <Button variant={variant} size={size} icon={icon} asChild>
+    <Button variant={variant} size={size} icon={icon} iconPosition={iconPosition} asChild>
       <AlertDialogPrimitive.Cancel
         data-slot="alert-dialog-cancel"
         className={cn(className)}
