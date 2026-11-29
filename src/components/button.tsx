@@ -7,7 +7,7 @@ import { cn } from '../lib/cn.js';
 
 /** The look of the outline variant. `cancel` is the same, kept so existing code still works. */
 const OUTLINE =
-  'border border-control bg-background text-foreground hover:bg-transparent hover:border-dashed hover:text-foreground hover:underline';
+  'border border-control bg-transparent text-foreground hover:border-dashed hover:text-foreground hover:underline';
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[4px] text-xs font-medium transition-all cursor-pointer disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none a11y-focus",
@@ -20,7 +20,7 @@ const buttonVariants = cva(
           'bg-destructive text-destructive-foreground border border-transparent focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 hover:bg-transparent hover:border-dashed hover:border-destructive hover:text-destructive hover:underline',
         outline: OUTLINE,
         secondary:
-          'bg-secondary text-secondary-foreground border border-transparent hover:bg-transparent hover:border-dashed hover:border-secondary hover:text-secondary-foreground hover:underline',
+          'bg-secondary text-secondary-foreground border border-control hover:bg-transparent hover:border-dashed hover:text-secondary-foreground hover:underline',
         ghost:
           'text-muted-foreground border border-transparent hover:bg-transparent hover:border-dashed hover:border-border hover:text-foreground hover:underline',
         success:

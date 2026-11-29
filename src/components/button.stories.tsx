@@ -53,7 +53,7 @@ const meta = {
 **Use it for**
 
 - One main action per view, in the default variant.
-- Secondary and outline for the actions next to it, and ghost for quiet toolbar actions.
+- Secondary (a light grey fill with an edge) and outline (transparent, with an edge) for the actions next to it, and ghost for quiet toolbar actions.
 - Destructive when the action cannot be undone, success when it creates something, ai when it generates content with AI, and cancel to back out of a form or dialog.
 - ai-outline for an AI action that should sit quietly beside other buttons, such as drafting one row. Use ai for the main AI action in a view.
 
