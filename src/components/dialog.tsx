@@ -106,7 +106,9 @@ function DialogFooter({
       {children}
       {showCloseButton && (
         <DialogPrimitive.Close asChild>
-          <Button variant="outline">{closeLabel}</Button>
+          <Button variant="outline" icon={XIcon}>
+            {closeLabel}
+          </Button>
         </DialogPrimitive.Close>
       )}
     </div>

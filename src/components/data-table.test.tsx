@@ -46,6 +46,13 @@ describe('DataTable', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Could not load');
   });
 
+  test('the retry button has a decorative icon before its text', () => {
+    render(<DataTable columns={columns} rows={[]} empty={null} error="Oops" onRetry={() => {}} />);
+    const retry = screen.getByRole('button', { name: 'Try again' });
+    expect(retry.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(retry.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
   test('the error state offers a retry', async () => {
     const onRetry = vi.fn();
     render(<DataTable columns={columns} rows={[]} empty={null} error="Oops" onRetry={onRetry} />);

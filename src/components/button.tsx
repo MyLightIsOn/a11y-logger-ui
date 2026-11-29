@@ -1,4 +1,5 @@
 import type * as React from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 
@@ -51,6 +52,13 @@ type ButtonProps = React.ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
     /** Render the child element with the button's styles instead of a `<button>`, e.g. a link. */
     asChild?: boolean;
+    /** An icon shown before the text. It is decoration: hidden from screen readers, so the text stays the name. */
+    icon?: LucideIcon;
+    /**
+     * Which side of the text the icon is on. `start` is before the text and `end` after it. They follow the text
+     * direction, so in a right-to-left language `start` is on the right.
+     */
+    iconPosition?: 'start' | 'end';
   };
 
 function Button({
@@ -58,10 +66,14 @@ function Button({
   variant = 'default',
   size = 'default',
   asChild = false,
+  icon: Icon,
+  iconPosition = 'start',
+  children,
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot.Root : 'button';
 
+  // With asChild the icon goes inside the child element (the link), not beside it. Slottable marks that child.
   return (
     <Comp
       data-slot="button"
@@ -69,7 +81,11 @@ function Button({
       data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+    >
+      {Icon && iconPosition === 'start' ? <Icon aria-hidden="true" /> : null}
+      <Slot.Slottable>{children}</Slot.Slottable>
+      {Icon && iconPosition === 'end' ? <Icon aria-hidden="true" /> : null}
+    </Comp>
   );
 }
 

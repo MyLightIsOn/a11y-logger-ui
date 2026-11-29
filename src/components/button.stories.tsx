@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { ExternalLinkIcon, PencilIcon, PlusIcon, Trash2Icon } from 'lucide-react';
+
 import { Button } from './button.js';
 
 const variants = [
@@ -17,21 +19,6 @@ const variants = [
 
 const textSizes = ['xs', 'sm', 'default', 'lg'] as const;
 const iconSizes = ['icon-xs', 'icon-sm', 'icon', 'icon-lg'] as const;
-
-function PlusIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-    >
-      <path d="M12 5v14M5 12h14" />
-    </svg>
-  );
-}
 
 function SparklesIcon() {
   return (
@@ -78,7 +65,7 @@ const meta = {
 
 **Accessibility**
 
-- The text is the accessible name. An icon-only button must have an \`aria-label\`.
+- The text is the accessible name. An icon-only button must have an \`aria-label\`. The \`icon\` prop's icon is decoration and is hidden from screen readers.
 - A disabled button cannot take focus, so keyboard users skip it. If people need to find out why it is disabled, leave it enabled and explain, or use \`aria-disabled\` and ignore the click yourself.
 - On hover the fill gives way to a dashed border and underlined text, so the change does not depend on colour. ai-outline keeps its tint on hover and gains the dashed border and underline. Focus draws the dashed outline described on the Focus page.
 - The default and lg sizes are both 40px tall, and lg is wider. The xs size is 24px tall, the smallest a touch target should be.`,
@@ -123,17 +110,26 @@ export const Sizes: Story = {
   ),
 };
 
-/** An icon inside a button is decorative: hide it with `aria-hidden` and keep the text label. */
+/**
+ * The `icon` prop puts a decorative icon before the text. It is hidden from screen readers, so the text stays the
+ * button's name. It works with every variant, and with `asChild`, where the icon goes inside the link. It is before
+ * the text by default; `iconPosition="end"` puts it after, which suits a button that leaves the page or opens a menu.
+ * The sides follow the text direction, so in a right-to-left language the start is on the right.
+ */
 export const WithIcon: Story = {
   render: (args) => (
     <div className={row}>
-      <Button {...args}>
-        <PlusIcon />
+      <Button {...args} icon={PlusIcon}>
         New project
       </Button>
-      <Button {...args} variant="outline">
-        <PlusIcon />
-        New project
+      <Button {...args} variant="outline" icon={PencilIcon}>
+        Edit
+      </Button>
+      <Button {...args} variant="destructive" icon={Trash2Icon}>
+        Delete
+      </Button>
+      <Button asChild variant="secondary" icon={ExternalLinkIcon} iconPosition="end">
+        <a href="https://example.com">Open the docs</a>
       </Button>
     </div>
   ),

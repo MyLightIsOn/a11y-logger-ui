@@ -1,4 +1,5 @@
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import { PlusIcon } from 'lucide-react';
 import { describe, expect, test } from 'vitest';
 import { axe } from 'vitest-axe';
 import { Button } from './button.js';
@@ -253,6 +254,76 @@ describe('ai-outline button variant', () => {
         Draft with AI
       </Button>
     );
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('Button icon prop', () => {
+  test('puts a decorative icon before the text, and the text stays the name', () => {
+    render(<Button icon={PlusIcon}>Save</Button>);
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(button.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('is before the text by default, and after it with iconPosition="end"', () => {
+    render(
+      <>
+        <Button icon={PlusIcon}>First</Button>
+        <Button icon={PlusIcon} iconPosition="end">
+          Last
+        </Button>
+      </>
+    );
+    expect(
+      screen.getByRole('button', { name: 'First' }).firstElementChild?.tagName.toLowerCase()
+    ).toBe('svg');
+    const last = screen.getByRole('button', { name: 'Last' });
+    expect(last.lastElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(last.firstChild?.nodeType).toBe(Node.TEXT_NODE);
+    expect(last.lastElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('with asChild an end icon goes inside the link, after its text', () => {
+    const { container } = render(
+      <Button asChild icon={PlusIcon} iconPosition="end">
+        <a href="/issues">Issues</a>
+      </Button>
+    );
+    const link = screen.getByRole('link', { name: 'Issues' });
+    expect(link.lastElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(link.firstChild?.nodeType).toBe(Node.TEXT_NODE);
+    expect(container.firstElementChild).toBe(link);
+  });
+
+  test('draws no icon without the prop', () => {
+    render(<Button>Save</Button>);
+    expect(screen.getByRole('button').querySelector('svg')).toBeNull();
+  });
+
+  test('with asChild the icon goes inside the link, and the link is still the only element', () => {
+    const { container } = render(
+      <Button asChild icon={PlusIcon}>
+        <a href="/issues">Issues</a>
+      </Button>
+    );
+    const link = screen.getByRole('link', { name: 'Issues' });
+    expect(link.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(link).toHaveAttribute('data-slot', 'button');
+    expect(container.firstElementChild).toBe(link);
+  });
+
+  test('works with every variant and has no axe violations', async () => {
+    const { container } = render(
+      <>
+        {(['default', 'outline', 'destructive', 'ai-outline', 'ghost'] as const).map((variant) => (
+          <Button key={variant} variant={variant} icon={PlusIcon}>
+            {variant}
+          </Button>
+        ))}
+      </>
+    );
+    expect(container.querySelectorAll('button > svg')).toHaveLength(5);
     expect(await axe(container)).toHaveNoViolations();
   });
 });
