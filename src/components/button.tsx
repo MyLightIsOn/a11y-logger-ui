@@ -22,6 +22,8 @@ const buttonVariants = cva(
         success:
           'bg-success text-success-foreground border border-transparent focus-visible:ring-success/20 hover:bg-transparent hover:border-dashed hover:border-success hover:text-success hover:underline',
         ai: 'bg-ai text-white border border-transparent focus-visible:ring-ai/20 dark:focus-visible:ring-ai/40 hover:bg-transparent hover:border-dashed hover:border-ai hover:text-ai hover:underline',
+        'ai-outline':
+          'border border-ai bg-ai-background text-ai focus-visible:ring-ai/20 dark:focus-visible:ring-ai/40 hover:border-dashed hover:underline',
         cancel:
           'border border-border text-foreground hover:bg-transparent hover:border-dashed hover:text-foreground hover:underline',
         link: 'text-primary underline-offset-4 hover:underline',

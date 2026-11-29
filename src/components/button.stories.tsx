@@ -11,6 +11,7 @@ const variants = [
   'success',
   'destructive',
   'ai',
+  'ai-outline',
   'link',
 ] as const;
 
@@ -28,6 +29,22 @@ function PlusIcon() {
       strokeLinecap="round"
     >
       <path d="M12 5v14M5 12h14" />
+    </svg>
+  );
+}
+
+function SparklesIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    >
+      <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" />
+      <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
     </svg>
   );
 }
@@ -52,6 +69,7 @@ const meta = {
 - One main action per view, in the default variant.
 - Secondary and outline for the actions next to it, and ghost for quiet toolbar actions.
 - Destructive when the action cannot be undone, success when it creates something, ai when it generates content with AI, and cancel to back out of a form or dialog.
+- ai-outline for an AI action that should sit quietly beside other buttons, such as drafting one row. Use ai for the main AI action in a view.
 
 **Avoid it for**
 
@@ -62,7 +80,7 @@ const meta = {
 
 - The text is the accessible name. An icon-only button must have an \`aria-label\`.
 - A disabled button cannot take focus, so keyboard users skip it. If people need to find out why it is disabled, leave it enabled and explain, or use \`aria-disabled\` and ignore the click yourself.
-- On hover the fill gives way to a dashed border and underlined text, so the change does not depend on colour. Focus draws the dashed outline described on the Focus page.
+- On hover the fill gives way to a dashed border and underlined text, so the change does not depend on colour. ai-outline keeps its tint on hover and gains the dashed border and underline. Focus draws the dashed outline described on the Focus page.
 - The default and lg sizes are both 40px tall, and lg is wider. The xs size is 24px tall, the smallest a touch target should be.`,
       },
     },
@@ -116,6 +134,25 @@ export const WithIcon: Story = {
       <Button {...args} variant="outline">
         <PlusIcon />
         New project
+      </Button>
+    </div>
+  ),
+};
+
+/**
+ * `ai-outline` is the quiet AI action: a tinted fill with the AI border and text. Put a filled sparkles icon in front of
+ * the label so it reads with the AI draft tag. The icon is decoration, so it is hidden from screen readers.
+ */
+export const AiOutline: Story = {
+  render: (args) => (
+    <div className={row}>
+      <Button {...args} variant="ai-outline">
+        <SparklesIcon />
+        Draft with AI
+      </Button>
+      <Button {...args} variant="ai">
+        <SparklesIcon />
+        Draft with AI
       </Button>
     </div>
   ),

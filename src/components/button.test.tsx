@@ -220,3 +220,39 @@ describe('Destructive button text colour', () => {
     expect(classList).not.toContain('text-white');
   });
 });
+
+describe('ai-outline button variant', () => {
+  test('has the AI border and text on a tinted fill', () => {
+    const { getByRole } = render(<Button variant="ai-outline">Draft</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('border-ai');
+    expect(classes).toContain('bg-ai-background');
+    expect(classes).toContain('text-ai');
+  });
+
+  test('keeps its tint on hover and gains the dashed border and underline', () => {
+    const { getByRole } = render(<Button variant="ai-outline">Draft</Button>);
+    const classes = getButtonClasses(getByRole('button'));
+    expect(classes).toContain('hover:border-dashed');
+    expect(classes).toContain('hover:underline');
+    expect(classes).not.toContain('hover:bg-transparent');
+  });
+
+  test('is a different look from the solid ai variant', () => {
+    const solid = render(<Button variant="ai">Draft</Button>).getByRole('button').className;
+    const outline = render(<Button variant="ai-outline">Draft</Button>).getAllByRole('button')[1]!
+      .className;
+    expect(solid).toContain('bg-ai ');
+    expect(outline).not.toContain('bg-ai ');
+  });
+
+  test('with an icon and a label has no axe violations', async () => {
+    const { container } = render(
+      <Button variant="ai-outline">
+        <svg aria-hidden="true" viewBox="0 0 24 24" />
+        Draft with AI
+      </Button>
+    );
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
