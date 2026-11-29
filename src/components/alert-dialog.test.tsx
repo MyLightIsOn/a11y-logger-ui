@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, test, vi } from 'vitest';
+import { Trash2Icon, XIcon } from 'lucide-react';
 import { axe } from 'vitest-axe';
 
 import {
@@ -35,6 +36,38 @@ function DeleteDialog({ onConfirm }: { onConfirm?: () => void }) {
     </AlertDialog>
   );
 }
+
+function IconDialog() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button>Delete issue</Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete this issue?</AlertDialogTitle>
+          <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel icon={XIcon}>Cancel</AlertDialogCancel>
+          <AlertDialogAction icon={Trash2Icon}>Delete</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+describe('AlertDialog buttons with an icon', () => {
+  test('Cancel and Action show a decorative icon before their text, and keep their names', async () => {
+    render(<IconDialog />);
+    await userEvent.click(screen.getByRole('button', { name: 'Delete issue' }));
+    for (const name of ['Cancel', 'Delete']) {
+      const button = screen.getByRole('button', { name });
+      expect(button.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+      expect(button.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+    }
+  });
+});
 
 describe('AlertDialog', () => {
   test('is closed until the trigger is used', () => {

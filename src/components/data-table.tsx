@@ -7,6 +7,7 @@ import {
   ChevronRight,
   ChevronUp,
   ChevronsUpDown,
+  RotateCw,
   TriangleAlert,
 } from 'lucide-react';
 
@@ -132,7 +133,7 @@ function DataTable<T>({
         <TriangleAlert aria-hidden="true" className="text-destructive size-5 shrink-0" />
         <p className="flex-1">{error}</p>
         {onRetry ? (
-          <Button variant="outline" className="min-h-11" onClick={onRetry}>
+          <Button variant="outline" icon={RotateCw} className="min-h-11" onClick={onRetry}>
             {labels.retry}
           </Button>
         ) : null}

@@ -94,6 +94,14 @@ describe('Dialog', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  test('the footer Close button has a decorative icon', async () => {
+    render(<Example showCloseButton={false} footerClose />);
+    await open();
+    const close = screen.getByRole('button', { name: 'Close' });
+    expect(close.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(close.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+  });
+
   test('the footer can add its own Close button', async () => {
     render(<Example showCloseButton={false} footerClose />);
     await open();
