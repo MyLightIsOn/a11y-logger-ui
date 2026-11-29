@@ -85,3 +85,16 @@ describe('AI colour contrast (WCAG 1.4.3)', () => {
     expect(token(':root', 'ai-background')).toMatch(/^oklch\(0\.943 0\.025 268\.845 \/ 0\.45\)$/);
   });
 });
+
+describe('control border contrast (WCAG 1.4.11)', () => {
+  // The edge of a button, input or select is what tells people it is there. It sits on the page, a card or a field.
+  const surfaces = ['background', 'card', 'form-background'];
+
+  describe.each([':root', '.dark'])('in %s', (selector) => {
+    it.each(surfaces)('--control against --%s is at least 3:1', (surface) => {
+      expect(contrast(token(selector, 'control'), token(selector, surface))).toBeGreaterThanOrEqual(
+        3
+      );
+    });
+  });
+});

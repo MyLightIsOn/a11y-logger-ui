@@ -52,7 +52,7 @@ const GROUPS: { title: string; match: (name: string) => boolean }[] = [
         'ai-background',
       ].includes(n),
   },
-  { title: 'Lines and focus', match: (n) => ['border', 'input', 'ring'].includes(n) },
+  { title: 'Lines and focus', match: (n) => ['border', 'input', 'control', 'ring'].includes(n) },
   { title: 'Charts', match: (n) => n.startsWith('chart-') || n.startsWith('severity-chart-') },
   { title: 'Sidebar', match: (n) => n.startsWith('sidebar') },
 ];

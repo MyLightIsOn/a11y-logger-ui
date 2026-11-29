@@ -149,7 +149,7 @@ function AlertDialogAction({
 
 function AlertDialogCancel({
   className,
-  variant = 'cancel',
+  variant = 'outline',
   size = 'default',
   icon,
   iconPosition,

@@ -9,7 +9,6 @@ const variants = [
   'secondary',
   'outline',
   'ghost',
-  'cancel',
   'success',
   'destructive',
   'ai',
@@ -54,7 +53,7 @@ const meta = {
 **Use it for**
 
 - One main action per view, in the default variant.
-- Secondary and outline for the actions next to it, and ghost for quiet toolbar actions.
+- Secondary (a light grey fill with an edge) and outline (transparent, with an edge) for the actions next to it, and ghost for quiet toolbar actions.
 - Destructive when the action cannot be undone, success when it creates something, ai when it generates content with AI, and cancel to back out of a form or dialog.
 - ai-outline for an AI action that should sit quietly beside other buttons, such as drafting one row. Use ai for the main AI action in a view.
 
@@ -66,7 +65,7 @@ const meta = {
 **Accessibility**
 
 - The text is the accessible name. An icon-only button must have an \`aria-label\`. The \`icon\` prop's icon is decoration and is hidden from screen readers.
-- A disabled button cannot take focus, so keyboard users skip it. If people need to find out why it is disabled, leave it enabled and explain, or use \`aria-disabled\` and ignore the click yourself.
+- A disabled button cannot take focus, so keyboard users skip it. If people need to find out why it is disabled, leave it enabled and explain, or use \`aria-disabled\` and ignore the click yourself. A button with \`aria-disabled\` is dimmed like a disabled one and takes no pointer events, but keeps keyboard focus.
 - On hover the fill gives way to a dashed border and underlined text, so the change does not depend on colour. ai-outline keeps its tint on hover and gains the dashed border and underline. Focus draws the dashed outline described on the Focus page.
 - The default and lg sizes are both 40px tall, and lg is wider. The xs size is 24px tall, the smallest a touch target should be.`,
       },
@@ -176,6 +175,23 @@ export const Disabled: Story = {
           {variant}
         </Button>
       ))}
+    </div>
+  ),
+};
+
+/**
+ * `aria-disabled` looks disabled but the button keeps keyboard focus, so a person can still reach it and be told why.
+ * Ignore the click yourself while it is set.
+ */
+export const AriaDisabled: Story = {
+  render: (args) => (
+    <div className={row}>
+      <Button {...args} aria-disabled="true">
+        Saving…
+      </Button>
+      <Button {...args} variant="outline" aria-disabled="true">
+        Saving…
+      </Button>
     </div>
   ),
 };

@@ -25,10 +25,11 @@ describe('Button hover inverse colors', () => {
     expect(classes).toContain('hover:text-destructive');
   });
 
-  test('outline variant has transparent background on hover', () => {
+  test('outline variant is transparent, and stays transparent on hover', () => {
     const { getByRole } = render(<Button variant="outline">Outline</Button>);
     const classes = getButtonClasses(getByRole('button'));
-    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).toContain('bg-transparent');
+    expect(classes).not.toMatch(/hover:bg-(?!transparent)/);
     expect(classes).toContain('hover:text-foreground');
   });
 
@@ -160,10 +161,10 @@ describe('Button dark mode hover', () => {
     expect(classes).not.toContain('hover:bg-white');
   });
 
-  test('outline variant gets transparent background on hover', () => {
+  test('outline variant stays transparent on hover', () => {
     const { getByRole } = render(<Button variant="outline">Outline</Button>);
     const classes = getButtonClasses(getByRole('button'));
-    expect(classes).toContain('hover:bg-transparent');
+    expect(classes).toContain('bg-transparent');
     expect(classes).not.toContain('hover:bg-white');
   });
 
@@ -325,5 +326,61 @@ describe('Button icon prop', () => {
     );
     expect(container.querySelectorAll('button > svg')).toHaveLength(5);
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('Button outline border and the cancel alias', () => {
+  test('the outline variant draws its edge in the control colour, so it can be seen', () => {
+    render(<Button variant="outline">Outline</Button>);
+    const classes = screen.getByRole('button').className;
+    expect(classes).toContain('border-control');
+    expect(classes).not.toContain('border-border');
+  });
+
+  test('cancel looks exactly like outline', () => {
+    const outline = render(<Button variant="outline">A</Button>).getByRole('button').className;
+    const cancel = render(<Button variant="cancel">B</Button>).getByRole('button', {
+      name: 'B',
+    }).className;
+    expect(cancel).toBe(outline);
+  });
+});
+
+describe('Button aria-disabled', () => {
+  test('is dimmed and takes no pointer events, like a disabled button, but stays focusable', () => {
+    render(<Button aria-disabled="true">Save</Button>);
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button.className).toContain('aria-disabled:opacity-50');
+    expect(button.className).toContain('aria-disabled:pointer-events-none');
+    button.focus();
+    expect(document.activeElement).toBe(button);
+  });
+});
+
+describe('Button outline and secondary fills', () => {
+  test('outline has a transparent fill, so it takes the colour of whatever it sits on', () => {
+    render(<Button variant="outline">Outline</Button>);
+    const classes = screen.getByRole('button').className;
+    expect(classes).toContain('bg-transparent');
+    expect(classes).not.toContain('bg-background');
+  });
+
+  test('secondary has a grey fill and a visible edge in the control colour', () => {
+    render(<Button variant="secondary">Secondary</Button>);
+    const classes = screen.getByRole('button').className;
+    expect(classes).toContain('bg-secondary');
+    expect(classes).toContain('border-control');
+    expect(classes).not.toContain('border-transparent');
+  });
+
+  test('secondary and outline differ by their fill, not their edge', () => {
+    const secondary = render(<Button variant="secondary">A</Button>).getByRole('button').className;
+    const outline = render(<Button variant="outline">B</Button>).getByRole('button', {
+      name: 'B',
+    }).className;
+    expect(secondary).toContain('border-control');
+    expect(outline).toContain('border-control');
+    expect(secondary).toContain('bg-secondary');
+    expect(outline).not.toContain('bg-secondary');
   });
 });
