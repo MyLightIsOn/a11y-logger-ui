@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { PlusIcon } from 'lucide-react';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 import { Button } from './button.js';
 
@@ -382,5 +382,75 @@ describe('Button outline and secondary fills', () => {
     expect(outline).toContain('border-control');
     expect(secondary).toContain('bg-secondary');
     expect(outline).not.toContain('bg-secondary');
+  });
+});
+
+describe('Button loading', () => {
+  test('shows a spinner hidden from screen readers, keeps the text as the name, and is marked busy', () => {
+    render(<Button loading>Draft with AI</Button>);
+    const button = screen.getByRole('button', { name: 'Draft with AI' });
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.getAttribute('data-loading')).toBe('true');
+    const spinner = button.querySelector('svg');
+    expect(spinner?.getAttribute('aria-hidden')).toBe('true');
+    expect(spinner?.getAttribute('class')).toContain('motion-safe:animate-spin');
+  });
+
+  test('has no spinner and is not busy when it is not loading', () => {
+    render(<Button>Draft with AI</Button>);
+    const button = screen.getByRole('button');
+    expect(button.querySelector('svg')).toBeNull();
+    expect(button.hasAttribute('aria-busy')).toBe(false);
+    expect(button.hasAttribute('data-loading')).toBe(false);
+  });
+
+  test('ignores presses while loading, and works again when it stops', () => {
+    const onClick = vi.fn();
+    const { rerender } = render(
+      <Button loading onClick={onClick}>
+        Save
+      </Button>
+    );
+    fireEvent.click(screen.getByRole('button'));
+    expect(onClick).not.toHaveBeenCalled();
+    rerender(<Button onClick={onClick}>Save</Button>);
+    fireEvent.click(screen.getByRole('button'));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  test('stays focusable, because it is not disabled', () => {
+    render(<Button loading>Save</Button>);
+    const button = screen.getByRole('button') as HTMLButtonElement;
+    expect(button.disabled).toBe(false);
+    button.focus();
+    expect(document.activeElement).toBe(button);
+  });
+
+  test('the spinner replaces the icon, on the same side', () => {
+    const { rerender } = render(
+      <Button icon={PlusIcon} loading>
+        Add
+      </Button>
+    );
+    const button = screen.getByRole('button');
+    expect(button.querySelectorAll('svg')).toHaveLength(1);
+    expect(button.querySelector('svg')?.getAttribute('class')).toContain('animate-spin');
+    expect(button.firstElementChild?.tagName.toLowerCase()).toBe('svg');
+    rerender(
+      <Button icon={PlusIcon} iconPosition="end" loading>
+        Add
+      </Button>
+    );
+    expect(screen.getByRole('button').lastElementChild?.tagName.toLowerCase()).toBe('svg');
+    expect(screen.getByRole('button').querySelectorAll('svg')).toHaveLength(1);
+  });
+
+  test('an ai-outline button has no axe violations while loading', async () => {
+    const { container } = render(
+      <Button variant="ai-outline" loading>
+        Draft with AI
+      </Button>
+    );
+    expect((await axe(container)).violations).toEqual([]);
   });
 });

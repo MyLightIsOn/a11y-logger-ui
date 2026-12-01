@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import type { LucideIcon } from 'lucide-react';
+import { LoaderCircle, type LucideIcon } from 'lucide-react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 
@@ -62,6 +62,13 @@ type ButtonProps = React.ComponentProps<'button'> &
      * direction, so in a right-to-left language `start` is on the right.
      */
     iconPosition?: 'start' | 'end';
+    /**
+     * The action is running. A spinner takes the place of the icon (or goes before the text if there is none), the
+     * text stays so the button keeps its size, and a press does nothing. The button is not disabled, so it keeps
+     * keyboard focus. It is marked `aria-busy`, but most screen readers do not announce that: say what is happening
+     * in a live region too. The spinner stands still when the person has asked for reduced motion.
+     */
+    loading?: boolean;
   };
 
 function Button({
@@ -71,10 +78,16 @@ function Button({
   asChild = false,
   icon: Icon,
   iconPosition = 'start',
+  loading = false,
+  onClick,
   children,
   ...props
 }: ButtonProps) {
   const Comp = asChild ? Slot.Root : 'button';
+  const spinner = <LoaderCircle aria-hidden="true" className="motion-safe:animate-spin" />;
+  // The spinner is the icon while loading, on the same side, so the layout does not jump.
+  const adornment = (side: 'start' | 'end') =>
+    side !== iconPosition ? null : loading ? spinner : Icon ? <Icon aria-hidden="true" /> : null;
 
   // With asChild the icon goes inside the child element (the link), not beside it. Slottable marks that child.
   return (
@@ -82,12 +95,15 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      data-loading={loading ? 'true' : undefined}
+      aria-busy={loading ? true : undefined}
+      className={cn(buttonVariants({ variant, size, className }), loading && 'cursor-progress')}
+      onClick={loading ? (event: React.MouseEvent<HTMLElement>) => event.preventDefault() : onClick}
       {...props}
     >
-      {Icon && iconPosition === 'start' ? <Icon aria-hidden="true" /> : null}
+      {adornment('start')}
       <Slot.Slottable>{children}</Slot.Slottable>
-      {Icon && iconPosition === 'end' ? <Icon aria-hidden="true" /> : null}
+      {adornment('end')}
     </Comp>
   );
 }
