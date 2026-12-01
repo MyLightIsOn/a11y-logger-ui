@@ -66,6 +66,7 @@ const meta = {
 
 - The text is the accessible name. An icon-only button must have an \`aria-label\`. The \`icon\` prop's icon is decoration and is hidden from screen readers.
 - A disabled button cannot take focus, so keyboard users skip it. If people need to find out why it is disabled, leave it enabled and explain, or use \`aria-disabled\` and ignore the click yourself. A button with \`aria-disabled\` is dimmed like a disabled one and takes no pointer events, but keeps keyboard focus.
+- While \`loading\`, the button is marked \`aria-busy\`, ignores presses and keeps keyboard focus. Most screen readers do not announce \`aria-busy\`, so say what is happening in a live region too. The spinner stands still for people who prefer reduced motion.
 - On hover the fill gives way to a dashed border and underlined text, so the change does not depend on colour. ai-outline keeps its tint on hover and gains the dashed border and underline. Focus draws the dashed outline described on the Focus page.
 - The default and lg sizes are both 40px tall, and lg is wider. The xs size is 24px tall, the smallest a touch target should be.`,
       },
@@ -191,6 +192,29 @@ export const AriaDisabled: Story = {
       </Button>
       <Button {...args} variant="outline" aria-disabled="true">
         Saving…
+      </Button>
+    </div>
+  ),
+};
+
+/**
+ * `loading` swaps the icon for a spinner (or adds one before the text) while the action runs. The text stays, so the
+ * button does not change size, and a press does nothing. The button keeps keyboard focus. Say what is happening in a
+ * live region as well, since `aria-busy` is not announced by most screen readers.
+ */
+export const Loading: Story = {
+  render: (args) => (
+    <div className={row}>
+      {variants.map((variant) => (
+        <Button key={variant} {...args} variant={variant} loading>
+          {variant}
+        </Button>
+      ))}
+      <Button {...args} icon={PlusIcon} loading>
+        With icon
+      </Button>
+      <Button {...args} variant="ai-outline" icon={PlusIcon} iconPosition="end" loading>
+        Icon at the end
       </Button>
     </div>
   ),
