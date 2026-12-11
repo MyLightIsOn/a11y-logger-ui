@@ -23,6 +23,7 @@ export {
   CardHeader,
   CardTitle,
 } from './components/card.js';
+export { Checkbox } from './components/checkbox.js';
 export {
   DataTable,
   type DataTableColumn,
