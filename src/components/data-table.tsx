@@ -168,7 +168,7 @@ function DataTable<T>({
                   scope="col"
                   aria-sort={c.sort ? ariaSort(active) : undefined}
                   className={cn(
-                    'h-10 px-2 text-left align-middle text-sm font-medium whitespace-nowrap',
+                    'text-foreground h-11 px-2 text-left align-middle text-sm font-medium whitespace-nowrap',
                     c.className
                   )}
                 >
@@ -176,7 +176,7 @@ function DataTable<T>({
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="-ml-3 h-8 font-semibold"
+                      className="text-foreground -ml-3 h-11"
                       onClick={() => toggleSort(c.key)}
                     >
                       {c.header}

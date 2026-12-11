@@ -81,6 +81,23 @@ describe('DataTable', () => {
     expect(header).toHaveAttribute('aria-sort', 'descending');
   });
 
+  test('headers look the same whether or not the column sorts', () => {
+    render(<DataTable columns={columns} rows={few} empty={null} />);
+    const button = screen.getByRole('button', { name: 'Name' });
+    for (const header of screen.getAllByRole('columnheader')) {
+      expect(header).toHaveClass('text-foreground', 'text-sm', 'font-medium');
+    }
+    expect(button).toHaveClass('text-foreground', 'text-sm', 'font-medium');
+    expect(button).not.toHaveClass('text-muted-foreground', 'font-semibold');
+  });
+
+  test('the sort button is 44px tall', () => {
+    render(<DataTable columns={columns} rows={few} empty={null} />);
+    const button = screen.getByRole('button', { name: 'Name' });
+    expect(button).toHaveClass('h-11');
+    expect(button).not.toHaveClass('h-8');
+  });
+
   test('defaultSort sorts on first render', () => {
     render(
       <DataTable
