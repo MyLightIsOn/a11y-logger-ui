@@ -21,7 +21,7 @@ function PageCard({ title, description, flush, className, children, ...props }: 
     <Card data-slot="page-card" className={cn(flush && 'py-0', className)} {...props}>
       {title ? (
         <CardHeader>
-          <h2 className="leading-none font-semibold">{title}</h2>
+          <h2 className="text-lg font-semibold">{title}</h2>
           {description ? <CardDescription>{description}</CardDescription> : null}
         </CardHeader>
       ) : null}

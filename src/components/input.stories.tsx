@@ -32,7 +32,7 @@ const meta = {
 - Give every input a visible Label, joined with \`htmlFor\` and \`id\`. With no visible label, set \`aria-label\`.
 - Mark an error with \`aria-invalid\` and point \`aria-describedby\` at a message that says what is wrong and how to fix it. The red border on its own is not enough.
 - The text is 16px on narrow screens so iOS does not zoom in when the field gets focus.
-- How visible the border is depends on the \`--input\` token. The Colour page shows its contrast.`,
+- How visible the border is depends on the \`--control\` token. The Colour page shows its contrast.`,
       },
     },
   },

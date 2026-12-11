@@ -77,9 +77,9 @@
   --card-foreground: oklch(0.067 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.067 0 0);
-  --primary: oklch(0.067 0 0);
+  --primary: oklch(0.418 0.183 270.3);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.961 0 0);
+  --secondary: oklch(0.9 0 0);
   --secondary-foreground: oklch(0.067 0 0);
   --muted: oklch(0.961 0 0);
   --muted-foreground: oklch(0.533 0 0);
@@ -91,7 +91,7 @@
   --input: oklch(0.829 0 0);
   /* The edge of a control (button, input, select). 3:1 or more against the surfaces it sits on, so it can be seen. */
   --control: oklch(0.63 0 0);
-  --ring: oklch(0.067 0 0);
+  --ring: oklch(0.418 0.183 270.3);
   --success: oklch(0.527 0.129 151);
   --success-foreground: oklch(1 0 0);
   --ai: oklch(0.5 0.141 283.103);
@@ -126,9 +126,9 @@
   --card-foreground: oklch(0.93 0 0);
   --popover: oklch(0.13 0 0);
   --popover-foreground: oklch(0.93 0 0);
-  --primary: oklch(0.93 0 0);
+  --primary: oklch(0.722 0.146 276.5);
   --primary-foreground: oklch(0 0 0);
-  --secondary: oklch(0.16 0 0);
+  --secondary: oklch(0.27 0 0);
   --secondary-foreground: oklch(0.93 0 0);
   --muted: oklch(0.16 0 0);
   --muted-foreground: oklch(0.6 0 0);
@@ -139,7 +139,7 @@
   --border: oklch(0.281 0 0);
   --input: oklch(0.16 0 0);
   --control: oklch(0.5 0 0);
-  --ring: oklch(0.93 0 0);
+  --ring: oklch(0.722 0.146 276.5);
   --success: oklch(0.72 0.17 151);
   --success-foreground: oklch(0 0 0);
   --ai: oklch(0.5 0.16 277);

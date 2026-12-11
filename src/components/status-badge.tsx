@@ -27,7 +27,7 @@ function StatusBadge({ tone, label, className, ...props }: StatusBadgeProps) {
     <Badge
       data-slot="status-badge"
       data-tone={tone}
-      className={cn('border text-primary dark:text-primary-foreground', TONES[tone], className)}
+      className={cn('border text-foreground dark:text-background', TONES[tone], className)}
       {...props}
     >
       {label}

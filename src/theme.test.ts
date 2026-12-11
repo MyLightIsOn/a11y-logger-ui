@@ -98,3 +98,28 @@ describe('control border contrast (WCAG 1.4.11)', () => {
     });
   });
 });
+
+describe('primary and secondary colours', () => {
+  it.each([':root', '.dark'])('--primary and --ring are the same indigo in %s', (selector) => {
+    expect(token(selector, 'ring')).toBe(token(selector, 'primary'));
+    expect(token(selector, 'primary')).toMatch(/^oklch\(\S+ 0\.1\d+ 27\d/);
+  });
+
+  describe.each([':root', '.dark'])('in %s', (selector) => {
+    it.each(['background', 'card'])('--primary text on --%s is at least 4.5:1', (surface) => {
+      expect(contrast(token(selector, 'primary'), token(selector, surface))).toBeGreaterThanOrEqual(
+        4.5
+      );
+    });
+
+    it.each(['primary', 'secondary'])('text on a --%s fill is at least 4.5:1', (fill) => {
+      expect(
+        contrast(token(selector, `${fill}-foreground`), token(selector, fill))
+      ).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it.each(['background', 'card'])('the --secondary fill differs from --%s', (surface) => {
+      expect(contrast(token(selector, 'secondary'), token(selector, surface))).toBeGreaterThan(1.1);
+    });
+  });
+});
