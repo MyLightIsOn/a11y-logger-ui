@@ -1,5 +1,11 @@
 # @mylightison/a11y-logger-ui
 
+## 0.8.1
+
+### Patch Changes
+
+- e0ae33e: DataTable headers look the same whether or not the column sorts (foreground, medium weight), and sort buttons are 44px tall.
+
 ## 0.8.0
 
 ### Minor Changes
