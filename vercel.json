@@ -3,8 +3,5 @@
   "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "npm run build-storybook",
-  "outputDirectory": "storybook-static",
-  "proxy": {
-    "entrypoint": "proxy.ts"
-  }
+  "outputDirectory": "storybook-static"
 }

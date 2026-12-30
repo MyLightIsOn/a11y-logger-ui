@@ -39,7 +39,7 @@ export default defineConfig({
           name: 'unit',
           environment: 'jsdom',
           setupFiles: ['src/test-setup.ts'],
-          include: ['src/**/*.test.{ts,tsx}', 'deploy/**/*.test.ts', 'docs/**/*.test.ts'],
+          include: ['src/**/*.test.{ts,tsx}', 'docs/**/*.test.ts'],
         },
       },
       storyProject('light'),
