@@ -4,6 +4,8 @@ The A11y Logger design system: the UI components and design tokens shared by the
 (`a11y-logger-cloud`) and the browser extension (`a11y-logger-extension`). Storybook documents every
 component and is the place to build and inspect them.
 
+[A11y Logger](https://github.com/MyLightIsOn/a11y-logger) is a free, open-source, offline-first tool for managing accessibility work: log issues, generate reports and create VPATs.
+
 The plan and its decisions are in [issue #1](https://github.com/MyLightIsOn/a11y-logger-ui/issues/1).
 
 ## Working on the package
