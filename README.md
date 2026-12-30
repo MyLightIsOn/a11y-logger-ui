@@ -48,12 +48,7 @@ When you write a page that uses the blocks in `docs/blocks/`, wrap them in `<Uns
 
 Storybook is deployed by the `a11y-logger-ui` Vercel project: every PR gets a preview and a merge to
 `main` updates production. `vercel.json` sets the build (`npm run build-storybook`, output
-`storybook-static`) and `proxy.ts` puts a basic-auth login in front of every path, using the
-`STORYBOOK_USER` and `STORYBOOK_PASSWORD` environment variables set in the Vercel project. If either
-is missing the site refuses every request, so it is never left open by accident.
-
-Vercel Authentication (the team login) is switched off for this project, because the login is meant
-for people without a Vercel account.
+`storybook-static`). The site is public, with no login.
 
 ## Releasing a change
 
